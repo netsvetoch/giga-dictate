@@ -15,3 +15,7 @@ target/
 *.sock
 
 .agents/skills
+
+# React Bits Pro: licensed source must not be published
+/site/node_modules/
+/site/src/components/

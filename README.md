@@ -1,5 +1,7 @@
 # Giga Dictate
 
+[Website](https://netsvetoch.github.io/giga-dictate/) · [Сайт на русском](https://netsvetoch.github.io/giga-dictate/ru/)
+
 The original Giga Dictate code is available under the [MIT License](LICENSE).
 Third-party libraries, assets and model files retain their own terms.
 
