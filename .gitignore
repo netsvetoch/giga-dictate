@@ -13,3 +13,5 @@ target/
 /panel-before-giga.ron
 *.log
 *.sock
+
+.agents/skills
