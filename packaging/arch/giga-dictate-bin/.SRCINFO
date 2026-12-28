@@ -1,0 +1,35 @@
+pkgbase = giga-dictate-bin
+	pkgdesc = Local Russian voice dictation with GigaAM for the COSMIC desktop
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/netsvetoch/giga-dictate
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = fontconfig
+	depends = libglvnd
+	depends = libinput
+	depends = dbus
+	depends = ffmpeg
+	depends = wl-clipboard
+	depends = pipewire
+	depends = libnotify
+	depends = wtype
+	depends = ca-certificates
+	depends = systemd
+	depends = xdg-utils
+	depends = python
+	provides = giga-dictate=1.1.0
+	conflicts = giga-dictate
+	options = !strip
+	options = !debug
+	source = https://github.com/netsvetoch/giga-dictate/releases/download/v1.1.0/giga-dictate_1.1.0_amd64.deb
+	source = giga-dictate-LICENSE::https://raw.githubusercontent.com/netsvetoch/giga-dictate/1f754d61d61d3587d8ea9c38137cca378f176a54/LICENSE
+	sha256sums = 3e92ffa5ac308d6a5044b158cfe4258ff9bac549d85af43cbc04042ac470d1fe
+	sha256sums = 4e6b45d553d7f862c25af07559fd340fd6811822866704d850484e26f414640f
+
+pkgname = giga-dictate-bin

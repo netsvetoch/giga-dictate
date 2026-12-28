@@ -1,0 +1,55 @@
+# Maintainer: netsvetoch <55246906+netsvetoch@users.noreply.github.com>
+pkgname=giga-dictate
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='Local Russian voice dictation with GigaAM for the COSMIC desktop'
+arch=(x86_64)
+url=https://github.com/netsvetoch/giga-dictate
+license=(MIT)
+depends=(glibc gcc-libs libxkbcommon libxkbcommon-x11 wayland fontconfig libglvnd
+         libinput dbus ffmpeg wl-clipboard pipewire libnotify wtype ca-certificates
+         systemd xdg-utils python)
+makedepends=(cargo clang git uv openssl)
+options=(!strip !debug !lto)
+source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/netsvetoch/giga-dictate/tar.gz/refs/tags/v$pkgver"
+        "giga-dictate-LICENSE::https://raw.githubusercontent.com/netsvetoch/giga-dictate/1f754d61d61d3587d8ea9c38137cca378f176a54/LICENSE")
+sha256sums=('8cb7ba788375427eec9b9a9e4540365da8c6e321f528b228219d1bcd437a7d76'
+            '4e6b45d553d7f862c25af07559fd340fd6811822866704d850484e26f414640f')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    cargo fetch --locked --manifest-path applet/Cargo.toml
+    uv python install 3.12 --install-dir "$srcdir/python" --no-bin
+    mv "$(realpath "$srcdir/python/cpython-3.12-linux-x86_64-gnu")" "$srcdir/venv"
+    uv pip install --python "$srcdir/venv/bin/python" \
+        --target "$srcdir/venv/lib/python3.12/site-packages" \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        --index-strategy unsafe-best-match -r packaging/requirements.txt
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    GIGA_VERSION="$pkgver" GIGA_RUNTIME=/usr/lib/giga-dictate \
+        cargo build --frozen --release --manifest-path applet/Cargo.toml
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    XDG_RUNTIME_DIR="$srcdir" "$srcdir/venv/bin/python" -EsB -m unittest discover
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    local root="$pkgdir/usr" app="$pkgdir/usr/lib/$pkgname"
+    install -Dm755 applet/target/release/giga-{panel,settings} packaging/giga-dictate -t "$root/bin"
+    install -Dm644 applet/*.desktop -t "$root/share/applications"
+    install -Dm644 applet/*.svg -t "$root/share/icons/hicolor/scalable/apps"
+    install -Dm644 packaging/giga-dictate.service -t "$root/lib/systemd/user"
+    install -Dm644 "$srcdir/giga-dictate-LICENSE" "$root/share/licenses/$pkgname/LICENSE"
+    install -Dm644 provider-assets/LICENSE-* -t "$root/share/licenses/$pkgname"
+    install -Dm644 backend.py server.py local_server.py transcripts.py translation.py \
+        settings_bridge.py model_list.py poe_account.py dictate.py -t "$app"
+    echo 'print("{\"status\":\"Use your Arch package manager to update Giga Dictate.\"}")' > "$app/updates.py"
+    cp -a "$srcdir/venv" "$app/"
+    chmod -R a+rX "$app"
+}

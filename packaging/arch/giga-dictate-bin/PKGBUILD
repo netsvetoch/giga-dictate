@@ -1,0 +1,26 @@
+# Maintainer: netsvetoch <55246906+netsvetoch@users.noreply.github.com>
+pkgname=giga-dictate-bin
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='Local Russian voice dictation with GigaAM for the COSMIC desktop'
+arch=(x86_64)
+url=https://github.com/netsvetoch/giga-dictate
+license=(MIT)
+depends=(glibc gcc-libs libxkbcommon libxkbcommon-x11 wayland fontconfig libglvnd
+         libinput dbus ffmpeg wl-clipboard pipewire libnotify wtype ca-certificates
+         systemd xdg-utils python)
+provides=("giga-dictate=$pkgver")
+conflicts=(giga-dictate)
+options=(!strip !debug)
+source=("$url/releases/download/v$pkgver/giga-dictate_${pkgver}_amd64.deb"
+        "giga-dictate-LICENSE::https://raw.githubusercontent.com/netsvetoch/giga-dictate/1f754d61d61d3587d8ea9c38137cca378f176a54/LICENSE")
+sha256sums=('3e92ffa5ac308d6a5044b158cfe4258ff9bac549d85af43cbc04042ac470d1fe'
+            '4e6b45d553d7f862c25af07559fd340fd6811822866704d850484e26f414640f')
+
+package() {
+    bsdtar -xf data.tar.zst -C "$pkgdir"
+    cd "$pkgdir/usr"
+    rm -r lib/systemd/user/{graphical-session.target.wants,giga-dictate-update.*}
+    echo 'print("{\"status\":\"Use your Arch package manager to update Giga Dictate.\"}")' > lib/giga-dictate/updates.py
+    install -Dm644 "$srcdir/giga-dictate-LICENSE" "share/licenses/$pkgname/LICENSE"
+}
