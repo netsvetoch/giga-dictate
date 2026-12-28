@@ -1,5 +1,6 @@
 use cosmic::{
     ApplicationExt, Element, app,
+    iced::widget::markdown,
     iced::{Alignment, Length, Size},
     widget::{self, button, column, container, nav_bar, row, settings, text},
 };
@@ -76,6 +77,7 @@ enum Page {
     Providers,
     Preferences,
     Server,
+    About,
 }
 
 fn connected(c: &Value) -> Vec<usize> {
@@ -266,6 +268,10 @@ fn bridge(cmd: &str, data: &Value) -> Option<String> {
 }
 #[derive(Clone)]
 enum Msg {
+    OpenLink(String),
+    CheckUpdate,
+    InstallUpdate,
+    UpdateResult(Value),
     Service(&'static str),
     Snapshot(bool, Value),
     Method(Method),
@@ -378,6 +384,9 @@ fn editing_inactive_provider_is_isolated() {
 }
 
 struct Settings {
+    changelog: Vec<markdown::Item>,
+    update_info: Value,
+    updating: bool,
     service: Value,
     pending: bool,
     service_error: String,
@@ -434,6 +443,7 @@ impl cosmic::Application for Settings {
                 "preferences-system-symbolic",
             ),
             (Page::Server, "Local Server", "computer-symbolic"),
+            (Page::About, "About", "help-about-symbolic"),
         ] {
             nav.insert()
                 .text(label)
@@ -451,6 +461,7 @@ impl cosmic::Application for Settings {
         };
         nav.activate_position(initial as u16);
         let mut a = Self {
+            changelog: markdown::parse(include_str!("../../../CHANGELOG.md")).collect(),
             editor: None,
             nav,
             page: initial,
@@ -458,6 +469,8 @@ impl cosmic::Application for Settings {
             pending: false,
             service_error: String::new(),
             sample: None,
+            update_info: Value::Null,
+            updating: false,
             cpu: "—".into(),
             active: provider(&c),
             core,
@@ -531,7 +544,10 @@ impl cosmic::Application for Settings {
         if matches!(&m, Msg::Models(id, _) | Msg::PoeDone(id, _) if *id != self.generation) {
             return app::Task::none();
         }
-        if !matches!(&m, Msg::Snapshot(..)) {
+        if !matches!(
+            &m,
+            Msg::Snapshot(..) | Msg::CheckUpdate | Msg::InstallUpdate | Msg::UpdateResult(_)
+        ) {
             self.feedback.clear();
         }
         let reset = match &m {
@@ -556,6 +572,63 @@ impl cosmic::Application for Settings {
             self.fetching = false;
         }
         match m {
+            Msg::OpenLink(url) => {
+                if !url.starts_with("https://") {
+                    return app::Task::none();
+                }
+                return app::Task::perform(
+                    async move {
+                        let _ = Command::new("xdg-open").arg(url).status();
+                    },
+                    |_| cosmic::Action::None,
+                );
+            }
+            Msg::CheckUpdate | Msg::InstallUpdate => {
+                if self.updating {
+                    return app::Task::none();
+                }
+                let install = matches!(m, Msg::InstallUpdate);
+                let mut command = Command::new("/usr/bin/python3");
+                command.arg("-I").arg(runtime_dir().join("updates.py"));
+                if install {
+                    let Some(version) = self.update_info["available"].as_str() else {
+                        return app::Task::none();
+                    };
+                    command.arg("install").arg(version);
+                } else {
+                    command.arg("check");
+                }
+                self.updating = true;
+                let status = if install {
+                    "Downloading and installing…"
+                } else {
+                    "Checking for updates…"
+                };
+                self.update_info = serde_json::json!({"status": status});
+                return app::Task::perform(
+                    async move {
+                        command
+                            .output()
+                            .ok()
+                            .filter(|o| o.status.success())
+                            .and_then(|o| serde_json::from_slice(&o.stdout).ok())
+                            .unwrap_or_else(|| {
+                                let status = if install {
+                                    "Installation cancelled or failed."
+                                } else {
+                                    "Could not check for updates."
+                                };
+                                serde_json::json!({"status": status})
+                            })
+                    },
+                    |v| cosmic::Action::App(Msg::UpdateResult(v)),
+                );
+            }
+            Msg::UpdateResult(info) => {
+                self.updating = false;
+                self.update_info = info;
+                return app::Task::none();
+            }
             Msg::Service(_) => unreachable!(),
             Msg::Snapshot(action, v) => {
                 self.pending = false;
@@ -601,6 +674,12 @@ impl cosmic::Application for Settings {
                 }
                 self.nav.activate_position(page as u16);
                 self.page = page;
+                if matches!(page, Page::Preferences | Page::About)
+                    && option_env!("GIGA_RUNTIME").is_some()
+                    && self.update_info.is_null()
+                {
+                    return self.update(Msg::CheckUpdate);
+                }
                 if page == Page::Server {
                     return self.update(Msg::Service("status"));
                 }
@@ -851,6 +930,78 @@ impl cosmic::Application for Settings {
         app::Task::none()
     }
     fn view(&self) -> Element<'_, Msg> {
+        let updates = || {
+            let action = if self.update_info["available"].is_string() {
+                button::suggested("Install update").on_press(Msg::InstallUpdate)
+            } else {
+                button::standard("Check for updates")
+                    .on_press_maybe((!self.updating).then_some(Msg::CheckUpdate))
+            };
+            settings::section().add(settings::item(
+                self.update_info["status"]
+                    .as_str()
+                    .unwrap_or("Giga Dictate"),
+                action,
+            ))
+        };
+        if self.page == Page::About {
+            let version = match option_env!("GIGA_VERSION") {
+                Some(v) => format!("Version {v}"),
+                None => format!("Version {} · Development build", env!("CARGO_PKG_VERSION")),
+            };
+            let header = row::with_capacity(2)
+                .spacing(16)
+                .align_y(Alignment::Center)
+                .push(widget::icon::from_name(Self::APP_ID).size(64))
+                .push(
+                    column::with_capacity(2)
+                        .spacing(4)
+                        .push(text::title3("Giga Dictate"))
+                        .push(text::body(version)),
+                );
+            let mut body = column::with_capacity(10)
+                .spacing(16)
+                .push(header)
+                .push(text::body(
+                    "Local dictation for the COSMIC desktop, powered by GigaAM 4.",
+                ));
+            if option_env!("GIGA_RUNTIME").is_some() {
+                body = body.push(updates());
+            }
+            let theme = if cosmic::theme::is_dark() {
+                cosmic::iced::Theme::Dark
+            } else {
+                cosmic::iced::Theme::Light
+            };
+            let mut typography = markdown::Settings::with_text_size(14, theme);
+            typography.h1_size = 20.into();
+            typography.h2_size = 16.into();
+            body = body
+                .push(text::title4("Project"))
+                .push(
+                    settings::section()
+                        .add(settings::item(
+                            "Repository",
+                            button::standard("netsvetoch/giga-dictate ↗").on_press(Msg::OpenLink(
+                                "https://github.com/netsvetoch/giga-dictate".into(),
+                            )),
+                        ))
+                        .add(settings::item(
+                            "Author · Artem Netsvetaev",
+                            button::standard("@netsvetoch ↗")
+                                .on_press(Msg::OpenLink("https://github.com/netsvetoch".into())),
+                        )),
+                )
+                .push(markdown::view(&self.changelog, typography).map(Msg::OpenLink))
+                .push(
+                    button::standard("All releases on GitHub ↗").on_press(Msg::OpenLink(
+                        "https://github.com/netsvetoch/giga-dictate/releases".into(),
+                    )),
+                );
+            return widget::scrollable(container(body).padding(16).width(Length::Fill))
+                .width(Length::Fill)
+                .into();
+        }
         if self.page == Page::Server {
             let v = &self.service;
             let field = |k: &str| v[k].as_str().unwrap_or("—");
@@ -1147,7 +1298,7 @@ impl cosmic::Application for Settings {
                 }
             }
             Page::Preferences => "Preferences",
-            Page::Server => unreachable!(),
+            Page::Server | Page::About => unreachable!(),
         };
         let heading = row::with_capacity(2)
             .spacing(14)
@@ -1188,8 +1339,15 @@ impl cosmic::Application for Settings {
                 }
                 body = body.push(section);
             }
-            Page::Preferences => body = body.push(translation),
-            Page::Server => unreachable!(),
+            Page::Preferences => {
+                body = body.push(translation);
+                if option_env!("GIGA_RUNTIME").is_some() {
+                    body = body
+                        .push(text::title4("Application updates"))
+                        .push(updates());
+                }
+            }
+            Page::Server | Page::About => unreachable!(),
             Page::Providers => {
                 let editor = self.editor.as_ref().unwrap();
                 body = column::with_capacity(5)

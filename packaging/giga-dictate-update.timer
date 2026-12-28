@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for Giga Dictate updates daily
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=5min
+OnUnitActiveSec=1d
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Check for Giga Dictate updates
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/lib/giga-dictate/updates.py notify

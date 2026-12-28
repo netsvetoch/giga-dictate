@@ -28,6 +28,10 @@ jobs:
           rustup default stable
       - name: Build and test package
         run: bash packaging/build.sh "$GITHUB_REF_NAME"
+      - name: Extract release notes
+        run: |
+          awk -v heading="## [${GITHUB_REF_NAME#v}](" '/^## / {show = index($0, heading) == 1; next} show' CHANGELOG.md > dist/notes.md
+          grep -q '[^[:space:]]' dist/notes.md || echo "See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md)." > dist/notes.md
       - uses: actions/upload-artifact@v4
         with:
           name: pop-os-amd64
@@ -54,5 +58,5 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/*.deb dist/*.sha256 --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/*.deb dist/*.sha256 --verify-tag --generate-notes --title "Giga Dictate $GITHUB_REF_NAME"
+            gh release create "$GITHUB_REF_NAME" dist/*.deb dist/*.sha256 --verify-tag --notes-file dist/notes.md --title "Giga Dictate $GITHUB_REF_NAME"
           fi

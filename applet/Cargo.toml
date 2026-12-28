@@ -1,10 +1,10 @@
 [package]
 name = "giga-panel"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 
 [dependencies]
-libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = ["applet","dbus-config","multi-window","tokio","wayland","winit"] }
+libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = ["applet","dbus-config","markdown","multi-window","tokio","wayland","winit"] }
 serde_json = "1"
 
 [patch."https://github.com/smithay/client-toolkit.git"]

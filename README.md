@@ -20,6 +20,12 @@ The first start downloads about 486 MB of model files to `~/.cache/gigaam`. The 
 - For direct dictation, assign `giga-dictate` to a custom keyboard shortcut. Press once to record and again to stop. The command uses the microphone for up to 28 seconds and replaces your clipboard to paste the result. It loads its own model and runs independently of the server.
 - For a transcription client, use `http://127.0.0.1:8765/v1` and model `gigaam-v4`. The API accepts requests from local programs without authentication.
 
+## Application updates
+
+Starting with your next desktop login, the `.deb` checks GitHub Releases five minutes after login and daily while signed in. Checks send no audio or transcripts. To disable background checks, run `systemctl --user mask --now giga-dictate-update.timer`.
+
+Open **GigaAM 4 → Preferences → Application updates** to check manually or install a newer version. Approve the system prompt to download the package and verify it against GitHub's SHA-256 digest before installation. Sign out and back in to reload the panel and server. Source builds do not update themselves.
+
 ## Development
 
 Source builds use `~/.local/share/giga-dictate` and a Python environment in `venv/`. The packaged application uses `/usr/lib/giga-dictate` instead.
@@ -31,5 +37,7 @@ Source builds use `~/.local/share/giga-dictate` and a Python environment in `ven
 Run the Python tests from the project root with `python -m unittest discover`. Build the desktop components with `cargo build --manifest-path applet/Cargo.toml --locked`.
 
 ## Releases
+
+Update [CHANGELOG.md](CHANGELOG.md) before tagging a release. The About page renders this Markdown offline and displays the version passed to `packaging/build.sh`. Use absolute HTTPS links for release notes.
 
 Push a version tag in `vMAJOR.MINOR.PATCH` format, for example `v1.0.1`. GitHub Actions builds and tests the amd64 package before creating a release with the `.deb` and its SHA-256 checksum. Publishing a release manually with the same tag format also triggers packaging. Use the tag-first approach so downloads are ready when the release becomes visible.
