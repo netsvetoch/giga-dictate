@@ -1,0 +1,58 @@
+name: Pop!_OS release
+on:
+  push:
+    tags: ['v*']
+  release:
+    types: [published]
+
+concurrency:
+  group: deb-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install COSMIC build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev libinput-dev libudev-dev libdbus-1-dev libegl-dev libgl-dev libssl-dev libclang-dev
+          rustup update stable
+          rustup default stable
+      - name: Build and test package
+        run: bash packaging/build.sh "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pop-os-amd64
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pop-os-amd64
+          path: dist
+      - name: Attach installer and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.deb dist/*.sha256 --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.deb dist/*.sha256 --verify-tag --generate-notes --title "Giga Dictate $GITHUB_REF_NAME"
+          fi
