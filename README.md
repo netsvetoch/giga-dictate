@@ -29,3 +29,7 @@ Source builds use `~/.local/share/giga-dictate` and a Python environment in `ven
 - Desktop integration uses tools including `pw-record`, `wl-copy`, `wtype`, and `notify-send`.
 
 Run the Python tests from the project root with `python -m unittest discover`. Build the desktop components with `cargo build --manifest-path applet/Cargo.toml --locked`.
+
+## Releases
+
+Push a version tag in `vMAJOR.MINOR.PATCH` format, for example `v1.0.1`. GitHub Actions builds and tests the amd64 package before creating a release with the `.deb` and its SHA-256 checksum. Publishing a release manually with the same tag format also triggers packaging. Use the tag-first approach so downloads are ready when the release becomes visible.
