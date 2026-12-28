@@ -16,6 +16,7 @@ for exe in giga-panel giga-settings; do
 done
 install -Dm755 packaging/giga-dictate "$root/usr/bin/giga-dictate"
 install -Dm644 applet/*.desktop -t "$root/usr/share/applications"
+install -Dm644 packaging/*.metainfo.xml -t "$root/usr/share/metainfo"
 install -Dm644 applet/*.svg -t "$root/usr/share/icons/hicolor/scalable/apps"
 install -Dm644 packaging/giga-dictate.service -t "$root/usr/lib/systemd/user"
 units=$root/usr/lib/systemd/user
@@ -23,6 +24,7 @@ install -m644 packaging/giga-dictate-update.{service,timer} "$units/"
 mkdir -p "$units/graphical-session.target.wants"
 ln -s ../giga-dictate-update.timer "$units/graphical-session.target.wants/"
 install -Dm644 provider-assets/LICENSE-* -t "$root/usr/share/doc/giga-dictate"
+install -Dm644 LICENSE "$root/usr/share/doc/giga-dictate/copyright"
 install -m644 backend.py server.py local_server.py transcripts.py translation.py \
     settings_bridge.py model_list.py poe_account.py dictate.py updates.py "$app/"
 

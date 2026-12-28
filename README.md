@@ -1,5 +1,8 @@
 # Giga Dictate
 
+The original Giga Dictate code is available under the [MIT License](LICENSE).
+Third-party libraries, assets and model files retain their own terms.
+
 Dictate Russian text on the COSMIC desktop with GigaAM 4. Speech recognition runs locally on your CPU. A panel applet gives you access to recording, transcript history, and settings.
 
 Optional translation can send recognized text to the provider you configure. Leave translation disabled to keep transcripts local.
