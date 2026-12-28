@@ -233,8 +233,15 @@ fn connections_round_trip() {
     assert_eq!(c["key"], "");
 }
 
+fn runtime_dir() -> PathBuf {
+    if let Some(dir) = option_env!("GIGA_RUNTIME") {
+        return dir.into();
+    }
+    PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".local/share/giga-dictate")
+}
+
 fn bridge(cmd: &str, data: &Value) -> Option<String> {
-    let base = PathBuf::from(std::env::var_os("HOME")?).join(".local/share/giga-dictate");
+    let base = runtime_dir();
     let mut p = Command::new(base.join("venv/bin/python"))
         .arg(base.join("settings_bridge.py"))
         .arg(cmd)
@@ -503,8 +510,7 @@ impl cosmic::Application for Settings {
             self.pending = true;
             return app::Task::perform(
                 async move {
-                    let base = PathBuf::from(std::env::var_os("HOME").unwrap_or_default())
-                        .join(".local/share/giga-dictate");
+                    let base = runtime_dir();
                     Command::new(base.join("venv/bin/python"))
                         .arg(base.join("local_server.py"))
                         .arg(cmd)

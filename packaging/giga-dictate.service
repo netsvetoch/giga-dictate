@@ -1,0 +1,11 @@
+[Unit]
+Description=GigaAM 4 local speech recognition
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/lib/giga-dictate/venv/bin/python -Es /usr/lib/giga-dictate/backend.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

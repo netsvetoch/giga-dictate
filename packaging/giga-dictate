@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/lib/giga-dictate/venv/bin/python -Es /usr/lib/giga-dictate/dictate.py "$@"

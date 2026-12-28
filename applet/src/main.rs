@@ -115,8 +115,9 @@ impl cosmic::Application for Panel {
             }
             Msg::Clear => self.reload("clear"),
             Msg::Translation => {
-                let base = std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
-                    .join(".local/bin/giga-settings");
+                let base = std::env::current_exe()
+                    .unwrap()
+                    .with_file_name("giga-settings");
                 std::thread::spawn(move || {
                     let _ = Command::new("systemd-run")
                         .args(["--user", "--collect", "--quiet"])
@@ -144,8 +145,13 @@ impl cosmic::Application for Panel {
                 };
                 if let Some(v) = value {
                     std::thread::spawn(move || {
-                        let bin = std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
+                        let local = std::path::PathBuf::from(std::env::var_os("HOME").unwrap())
                             .join(".local/share/giga-dictate/usr/bin/wl-copy");
+                        let bin = if local.exists() {
+                            local
+                        } else {
+                            "wl-copy".into()
+                        };
                         if let Ok(mut p) = Command::new(bin)
                             .env_remove("WAYLAND_SOCKET")
                             .stdin(Stdio::piped())
