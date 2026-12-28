@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local API · Giga Dictate</title>
+<meta name="description" content="Use the HTTP server from a local program. Client base URL: http://127.0.0.1:8765/v1. Model: gigaam-v4. No API key is required. Keep the service on loopback.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/api/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/api/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/api/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/api/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/api/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/api/","inLanguage":"en","headline":"Local API","description":"Use the HTTP server from a local program. Client base URL: http://127.0.0.1:8765/v1. Model: gigaam-v4. No API key is required. Keep the service on loopback."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/api/index.md">Markdown</a>
+<a href="/giga-dictate/ru/api/" lang="ru" hreflang="ru">Русский</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Documentation"><a href="/giga-dictate/installation/">Installation</a>
+<a href="/giga-dictate/dictation/">Dictation</a>
+<a href="/giga-dictate/privacy/">Translation and privacy</a>
+<a href="/giga-dictate/api/" aria-current="page">Local API</a>
+<a href="/giga-dictate/troubleshooting/">Troubleshooting</a>
+<a href="/giga-dictate/faq/">Frequently asked questions</a></nav>
+<article>
+<h1>Local API</h1>
+<p>Use the HTTP server from a local program. Client base URL: http://127.0.0.1:8765/v1. Model: gigaam-v4. No API key is required. Keep the service on loopback.</p>
+<a href="https://netsvetoch.github.io/giga-dictate/openapi.json">OpenAPI 3.0.3</a>
+<h2 id="s1">Check readiness</h2>
+<p>GET /health returns model and status (ready or busy). GET /v1/models lists the single local model.</p>
+<pre><code>curl -sS http://127.0.0.1:8765/health
+curl -sS http://127.0.0.1:8765/v1/models</code></pre>
+<h2 id="s2">Transcribe a file</h2>
+<p>Put a Russian recording named speech.wav in the current directory. Send the file as multipart/form-data. This example bypasses translation. The JSON result has one string field, text. Nonempty results enter local history.</p>
+<pre><code>curl -sS -F file=@speech.wav -F skip_translation=true http://127.0.0.1:8765/v1/audio/transcriptions</code></pre>
+<h2 id="s3">Get plain text</h2>
+<p>The shorter POST path is an alias. Only response_format=text selects plain text. Other values return JSON. Omitting skip_translation allows the server to send text to the configured provider if translation is enabled.</p>
+<pre><code>curl -sS -F file=@speech.wav -F skip_translation=true -F response_format=text http://127.0.0.1:8765/audio/transcriptions</code></pre>
+<h2 id="s4">Limits and errors</h2>
+<p>The server processes one transcription at a time. FFmpeg decodes to 16 kHz mono. The server splits longer audio near quiet points between 24 and 28 seconds. HTTP 413 means over 25 MiB or over five minutes. HTTP 400 can mean malformed multipart data (such as a missing boundary) or an audio decoding error. HTTP 422 can indicate a missing file or invalid boolean. Check detail in the JSON response.</p>
+<aside><p>Sources · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py">transcripts.py</a></aside>
+</article>
+</main>
+</body>
+</html>

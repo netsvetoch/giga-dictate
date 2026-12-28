@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Установка · Giga Dictate</title>
+<meta name="description" content="Как настроить голосовой ввод на русском в COSMIC. Скачайте пакет для своей системы со страницы релизов на GitHub. Оставьте в папке одну версию пакета и выполните в ней команду для своего дистрибутива.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/ru/installation/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/installation/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/installation/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/installation/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/ru/installation/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/ru/installation/","inLanguage":"ru","headline":"Установка","description":"Как настроить голосовой ввод на русском в COSMIC. Скачайте пакет для своей системы со страницы релизов на GitHub. Оставьте в папке одну версию пакета и выполните в ней команду для своего дистрибутива."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/ru/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/ru/installation/index.md">Markdown</a>
+<a href="/giga-dictate/installation/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Документация"><a href="/giga-dictate/ru/installation/" aria-current="page">Установка</a>
+<a href="/giga-dictate/ru/dictation/">Диктовка</a>
+<a href="/giga-dictate/ru/privacy/">Перевод и конфиденциальность</a>
+<a href="/giga-dictate/ru/api/">Локальный API</a>
+<a href="/giga-dictate/ru/troubleshooting/">Решение проблем</a>
+<a href="/giga-dictate/ru/faq/">Вопросы и ответы</a></nav>
+<article>
+<h1>Установка</h1>
+<p>Как настроить голосовой ввод на русском в COSMIC. Скачайте пакет для своей системы со страницы релизов на GitHub. Оставьте в папке одну версию пакета и выполните в ней команду для своего дистрибутива.</p>
+<a href="https://github.com/netsvetoch/giga-dictate/releases/latest">GitHub Releases</a>
+<h2 id="s1">Pop!_OS 26.04 (amd64)</h2>
+<p>Скачайте файл .deb.</p>
+<pre><code>sudo apt install ./giga-dictate_*_amd64.deb</code></pre>
+<h2 id="s2">Arch Linux (x86_64)</h2>
+<p>Скачайте готовый пакет с расширением .pkg.tar.zst.</p>
+<pre><code>sudo pacman -U ./giga-dictate-bin-*.pkg.tar.zst</code></pre>
+<h2 id="s3">Запустите службу от своего имени</h2>
+<p>На обеих системах понадобится несколько гигабайт свободного места. При первом запуске служба скачает около 486 МБ файлов модели. Не отключайте интернет до конца загрузки. Выполните команды без sudo.</p>
+<pre><code>systemctl --user daemon-reload
+systemctl --user enable --now giga-dictate.service</code></pre>
+<h2 id="s4">Настройте COSMIC</h2>
+<p>Откройте GigaAM 4 через меню приложений, чтобы перейти к настройкам. Добавьте апплет GigaAM 4 на панель для доступа к истории и управления сервером. Назначьте удобное сочетание клавиш для команды:</p>
+<pre><code>giga-dictate</code></pre>
+<aside><p>Исходники · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md">README.md</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx">site/src/Page.tsx</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a></aside>
+</article>
+</main>
+</body>
+</html>

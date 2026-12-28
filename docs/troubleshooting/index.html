@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Giga Dictate</title>
+<meta name="description" content="Test the shortcut and HTTP server separately. A successful health check says nothing about microphone input or clipboard access.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/troubleshooting/","inLanguage":"en","headline":"Troubleshooting","description":"Test the shortcut and HTTP server separately. A successful health check says nothing about microphone input or clipboard access."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/troubleshooting/index.md">Markdown</a>
+<a href="/giga-dictate/ru/troubleshooting/" lang="ru" hreflang="ru">Русский</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Documentation"><a href="/giga-dictate/installation/">Installation</a>
+<a href="/giga-dictate/dictation/">Dictation</a>
+<a href="/giga-dictate/privacy/">Translation and privacy</a>
+<a href="/giga-dictate/api/">Local API</a>
+<a href="/giga-dictate/troubleshooting/" aria-current="page">Troubleshooting</a>
+<a href="/giga-dictate/faq/">Frequently asked questions</a></nav>
+<article>
+<h1>Troubleshooting</h1>
+<p>Test the shortcut and HTTP server separately. A successful health check says nothing about microphone input or clipboard access.</p>
+
+<h2 id="s1">Connection refused</h2>
+<p>Check the user service and the model download in GigaAM 4. The HTTP listener starts after the model loads. Check connectivity and disk space if setup stalls.</p>
+<pre><code>systemctl --user is-active giga-dictate.service
+curl -sS http://127.0.0.1:8765/health</code></pre>
+<h2 id="s2">No recording</h2>
+<p>Check the shortcut command and microphone input in COSMIC. The recorder uses PipeWire. For a shortcut error inspect $XDG_RUNTIME_DIR/giga-dictate/error.log locally. Check that these commands are available:</p>
+<pre><code>command -v giga-dictate pw-record wl-copy wtype</code></pre>
+<h2 id="s3">No text appeared</h2>
+<p>If the clipboard notification appeared, focus the intended field and use its Paste action. If recognition returned nothing, try a short phrase and check the microphone level.</p>
+<h2 id="s4">Russian instead of a translation</h2>
+<p>Use the API, check automatic translation, remove skip_translation=true only if you agree to send the text, and test the provider in settings. A translation error returns the original even when transcription succeeds.</p>
+<aside><p>Sources · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a></aside>
+</article>
+</main>
+</body>
+</html>

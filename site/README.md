@@ -12,3 +12,5 @@ npm run check && npm run build
 ```
 
 Texts for both languages are in `src/text.ts`.
+
+`npm run build` also runs `scripts/guides.mjs` after Vite. Preview the result with `npm run preview`. Edit the paired English/Russian sections in `scripts/content.mjs`; the same entries produce HTML, Markdown, both llms files and sitemap entries. The shared HTTP contract lives in `scripts/api.mjs`. Keep source revision links in sync when updating facts.

@@ -1,0 +1,631 @@
+# Giga Dictate
+
+---
+
+# Giga Dictate: Installation
+
+[en](https://netsvetoch.github.io/giga-dictate/installation/)
+
+Set up Russian voice typing on COSMIC. Choose the package for your system from GitHub Releases. Run only the matching install command in a folder containing one version.
+
+[GitHub Releases](https://github.com/netsvetoch/giga-dictate/releases/latest)
+
+## Pop!_OS 26.04 (amd64)
+
+Choose the .deb file.
+
+```sh
+sudo apt install ./giga-dictate_*_amd64.deb
+```
+
+## Arch Linux (x86_64)
+
+Choose the binary package ending in .pkg.tar.zst.
+
+```sh
+sudo pacman -U ./giga-dictate-bin-*.pkg.tar.zst
+```
+
+## Start the user service
+
+On either system, allow several GB of free space. Stay online while the service downloads about 486 MB of model files on first start. Run these commands without sudo.
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now giga-dictate.service
+```
+
+## Set up COSMIC
+
+Open GigaAM 4 in the launcher for settings. Add the GigaAM 4 panel applet for history and server controls. Create a custom keyboard shortcut for the command below.
+
+```sh
+giga-dictate
+```
+
+## Sources · e1ef228 · 2026-12-28
+
+[README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md) · [site/src/Page.tsx](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service)
+
+---
+
+# Giga Dictate: Dictation
+
+[en](https://netsvetoch.github.io/giga-dictate/dictation/)
+
+Use the giga-dictate shortcut to insert a short Russian phrase at the cursor. Try it in an empty document first.
+
+## Start and stop
+
+Click in the text field. Press the shortcut once, say “Перенесём встречу на пятницу” and press again. Recording stops automatically after 28 seconds.
+
+## Wait for the paste
+
+Keep the field focused. After recording, GigaAM 4 loads on the CPU and recognizes the phrase. The command replaces your clipboard with the result and sends Ctrl+V. Save anything you need from the clipboard beforehand.
+
+## Dictate another sentence
+
+Wait for the previous result before starting again. Each run loads its own model. Once the files are available, the shortcut works without the HTTP server. For translation or longer recordings, use the API.
+
+## Sources · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [packaging/giga-dictate](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py)
+
+---
+
+# Giga Dictate: Translation and privacy
+
+[en](https://netsvetoch.github.io/giga-dictate/privacy/)
+
+GigaAM 4 recognizes Russian speech locally on the CPU. The shortcut and the local server use temporary audio files. What happens to the text depends on how you dictate.
+
+## Keep text local
+
+The shortcut puts Russian text on the clipboard and pastes it into the active application. Choose that application carefully. For server requests leave automatic translation off (the default), or send skip_translation=true with each file.
+
+## Translate API results
+
+In GigaAM 4 translation settings, connect a provider, select a model and target language, test the translation and enable automatic translation. The server sends recognized text to that provider. A remote provider receives it over the network. Audio stays local. If translation fails, the server returns the original.
+
+## Local history
+
+The server saves up to ten recent nonempty results with the time in history.json, including translated results. Skipping translation still allows history. The shortcut does not write to this history. Local programs can call the server without credentials.
+
+## Other connections
+
+First start downloads the model. The Pop!_OS package also checks GitHub for updates after login and daily. To disable background update checks:
+
+```sh
+systemctl --user mask --now giga-dictate-update.timer
+```
+
+## Sources · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [applet/src/bin/giga-settings.rs](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs) · [README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md)
+
+---
+
+# Giga Dictate: Local API
+
+[en](https://netsvetoch.github.io/giga-dictate/api/)
+
+Use the HTTP server from a local program. Client base URL: http://127.0.0.1:8765/v1. Model: gigaam-v4. No API key is required. Keep the service on loopback.
+
+[OpenAPI 3.0.3](https://netsvetoch.github.io/giga-dictate/openapi.json)
+
+## Check readiness
+
+GET /health returns model and status (ready or busy). GET /v1/models lists the single local model.
+
+```sh
+curl -sS http://127.0.0.1:8765/health
+curl -sS http://127.0.0.1:8765/v1/models
+```
+
+## Transcribe a file
+
+Put a Russian recording named speech.wav in the current directory. Send the file as multipart/form-data. This example bypasses translation. The JSON result has one string field, text. Nonempty results enter local history.
+
+```sh
+curl -sS -F file=@speech.wav -F skip_translation=true http://127.0.0.1:8765/v1/audio/transcriptions
+```
+
+## Get plain text
+
+The shorter POST path is an alias. Only response_format=text selects plain text. Other values return JSON. Omitting skip_translation allows the server to send text to the configured provider if translation is enabled.
+
+```sh
+curl -sS -F file=@speech.wav -F skip_translation=true -F response_format=text http://127.0.0.1:8765/audio/transcriptions
+```
+
+## Limits and errors
+
+The server processes one transcription at a time. FFmpeg decodes to 16 kHz mono. The server splits longer audio near quiet points between 24 and 28 seconds. HTTP 413 means over 25 MiB or over five minutes. HTTP 400 can mean malformed multipart data (such as a missing boundary) or an audio decoding error. HTTP 422 can indicate a missing file or invalid boolean. Check detail in the JSON response.
+
+## Sources · e1ef228 · 2026-12-28
+
+[server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py)
+
+---
+
+# Giga Dictate: Troubleshooting
+
+[en](https://netsvetoch.github.io/giga-dictate/troubleshooting/)
+
+Test the shortcut and HTTP server separately. A successful health check says nothing about microphone input or clipboard access.
+
+## Connection refused
+
+Check the user service and the model download in GigaAM 4. The HTTP listener starts after the model loads. Check connectivity and disk space if setup stalls.
+
+```sh
+systemctl --user is-active giga-dictate.service
+curl -sS http://127.0.0.1:8765/health
+```
+
+## No recording
+
+Check the shortcut command and microphone input in COSMIC. The recorder uses PipeWire. For a shortcut error inspect $XDG_RUNTIME_DIR/giga-dictate/error.log locally. Check that these commands are available:
+
+```sh
+command -v giga-dictate pw-record wl-copy wtype
+```
+
+## No text appeared
+
+If the clipboard notification appeared, focus the intended field and use its Paste action. If recognition returned nothing, try a short phrase and check the microphone level.
+
+## Russian instead of a translation
+
+Use the API, check automatic translation, remove skip_translation=true only if you agree to send the text, and test the provider in settings. A translation error returns the original even when transcription succeeds.
+
+## Sources · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service)
+
+---
+
+# Giga Dictate: Frequently asked questions
+
+[en](https://netsvetoch.github.io/giga-dictate/faq/)
+
+Russian voice typing on Linux with Giga Dictate: supported setups, offline use, privacy and file limits.
+
+## Can I dictate in Russian offline on Linux?
+
+Yes. Download the model once, then use the shortcut. For offline API use, leave translation disabled.
+
+## How do I set up voice typing on Pop!_OS?
+
+Install the amd64 .deb on Pop!_OS 26.04, start the user service and bind giga-dictate to a custom shortcut in COSMIC.
+
+## Is there an Arch Linux package?
+
+Yes. For Arch x86_64 with COSMIC, download the .pkg.tar.zst release and install it with pacman -U.
+
+## Does it work on Ubuntu, GNOME or KDE?
+
+The documented setups are COSMIC on Pop!_OS 26.04 amd64 and Arch Linux x86_64. Other setups are unconfirmed.
+
+## Is this a Linux alternative to Wispr Flow?
+
+Consider Giga Dictate for short Russian phrases pasted at the cursor on COSMIC. It records up to 28 seconds per phrase. No feature parity is assumed.
+
+## What can I use instead of Windows voice typing on Linux?
+
+For Russian on COSMIC, assign a shortcut to giga-dictate. Press once to start and again to paste after recognition. There is no documented Windows build.
+
+## How do I run GigaAM locally?
+
+Enable giga-dictate.service for your user. Once /health reports ready, send a file to the loopback API.
+
+## Which speech model does it use?
+
+Both paths load GigaAM 4 v4_rnnt and use its e2e text. The API calls it gigaam-v4.
+
+## Do I need an NVIDIA GPU?
+
+No. Both recognition paths use the CPU with four PyTorch threads.
+
+## How much does first launch download?
+
+About 486 MB of model files in addition to the package. Allow several GB of free disk space.
+
+## Do I need an account or API key?
+
+Local recognition and the local API require neither. A translation provider may need credentials.
+
+## Can I dictate in English?
+
+The documented input is Russian. Selecting English for translation changes the output language only.
+
+## Where are the settings?
+
+Open GigaAM 4 from the COSMIC launcher. For server controls and history, add its panel applet.
+
+## Do I hold the shortcut down?
+
+No. Press once to record and again to finish. Keep the cursor in the destination field.
+
+## Can I dictate continuously?
+
+No. The microphone command stops at 28 seconds. Wait for the result and start a new phrase.
+
+## Will I see words as I speak?
+
+The shortcut recognizes the recording after you stop. The API also returns a completed result.
+
+## Does the shortcut need the server running?
+
+No. With model files installed, the command loads its own copy for each phrase.
+
+## What happens to my clipboard?
+
+Successful dictation replaces its contents. Save the previous contents first if needed.
+
+## Why did the text go to another window?
+
+The command sends Ctrl+V to the focused application. Keep the intended window active until pasting finishes.
+
+## Can I paste manually?
+
+Yes. After the clipboard notification, use the target application's Paste command.
+
+## Does my microphone audio go to the cloud?
+
+No. The shortcut records and recognizes locally using a temporary WAV file.
+
+## How can I translate Russian speech into English?
+
+Configure a translation provider and model, choose English, enable automatic translation and submit a recording via the API. The shortcut does not translate.
+
+## What does the translation provider receive?
+
+The server sends recognized text for translation. A remote provider can therefore read the transcript. Audio stays local.
+
+## Can I skip translation for one request?
+
+Send the multipart field skip_translation=true. This leaves the server setting unchanged.
+
+## Where are transcripts saved?
+
+The server keeps up to ten results in a local history.json file. The shortcut uses the clipboard and bypasses that history.
+
+## Can I transcribe a five-minute recording?
+
+Yes, through the API if the file is at most 25 MiB. Split longer recordings before uploading them.
+
+## Does the API accept WAV files?
+
+Yes. Send a decodable WAV as the multipart file field. The server uses FFmpeg to convert audio to 16 kHz mono.
+
+## Can I use an OpenAI-style transcription client?
+
+If it supports a custom base URL and multipart transcription, try http://127.0.0.1:8765/v1 and gigaam-v4. Only the listed routes and fields are documented.
+
+## Can I get timestamps or speaker labels?
+
+No. The response contains just the text, either in JSON or as plain text.
+
+## How do I know if the server is busy?
+
+Request http://127.0.0.1:8765/health. The status field reads busy while a transcription holds the lock and ready otherwise.
+
+## Sources · e1ef228 · 2026-12-28
+
+[README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md) · [site/src/Page.tsx](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service) · [dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [packaging/giga-dictate](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [applet/src/bin/giga-settings.rs](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs)
+
+---
+
+# Giga Dictate: Установка
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/installation/)
+
+Как настроить голосовой ввод на русском в COSMIC. Скачайте пакет для своей системы со страницы релизов на GitHub. Оставьте в папке одну версию пакета и выполните в ней команду для своего дистрибутива.
+
+[GitHub Releases](https://github.com/netsvetoch/giga-dictate/releases/latest)
+
+## Pop!_OS 26.04 (amd64)
+
+Скачайте файл .deb.
+
+```sh
+sudo apt install ./giga-dictate_*_amd64.deb
+```
+
+## Arch Linux (x86_64)
+
+Скачайте готовый пакет с расширением .pkg.tar.zst.
+
+```sh
+sudo pacman -U ./giga-dictate-bin-*.pkg.tar.zst
+```
+
+## Запустите службу от своего имени
+
+На обеих системах понадобится несколько гигабайт свободного места. При первом запуске служба скачает около 486 МБ файлов модели. Не отключайте интернет до конца загрузки. Выполните команды без sudo.
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now giga-dictate.service
+```
+
+## Настройте COSMIC
+
+Откройте GigaAM 4 через меню приложений, чтобы перейти к настройкам. Добавьте апплет GigaAM 4 на панель для доступа к истории и управления сервером. Назначьте удобное сочетание клавиш для команды:
+
+```sh
+giga-dictate
+```
+
+## Исходники · e1ef228 · 2026-12-28
+
+[README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md) · [site/src/Page.tsx](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service)
+
+---
+
+# Giga Dictate: Диктовка
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/dictation/)
+
+Команда giga-dictate вставляет короткую фразу на русском туда, где стоит курсор. Для первой пробы откройте пустой документ.
+
+## Начало и конец записи
+
+Поставьте курсор в поле ввода. Нажмите назначенные клавиши, скажите «Перенесём встречу на пятницу» и нажмите их ещё раз. Через 28 секунд запись остановится сама.
+
+## Дождитесь вставки
+
+Не переключайтесь в другое окно. После записи программа загружает GigaAM 4 и распознаёт речь на процессоре. Затем она заменяет содержимое буфера обмена распознанным текстом и нажимает Ctrl+V. Заранее сохраните из буфера всё важное.
+
+## Как продолжить диктовку
+
+Дождитесь результата и начните следующую запись. Команда каждый раз загружает модель заново. Если файлы модели уже скачаны, диктовать можно и без HTTP-сервера. Для перевода и более длинных записей используйте API.
+
+## Исходники · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [packaging/giga-dictate](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py)
+
+---
+
+# Giga Dictate: Перевод и конфиденциальность
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/privacy/)
+
+GigaAM 4 распознаёт русскую речь на процессоре вашего компьютера. Команда диктовки и локальный сервер используют временные аудиофайлы. Что произойдёт с текстом, зависит от способа ввода.
+
+## Как оставить текст на компьютере
+
+При диктовке с клавиатуры русский текст попадает в буфер обмена и в активное приложение. Проверьте, куда вы его вставляете. Для запросов к серверу оставьте автоматический перевод выключенным, как при первой установке, или передавайте skip_translation=true с каждым файлом.
+
+## Как переводить ответы API
+
+В настройках перевода GigaAM 4 подключите провайдера, выберите модель и язык перевода. Проверьте результат и включите автоматический перевод для новых запросов. Сервер отправляет провайдеру распознанный текст. Если провайдер удалённый, текст уходит по сети. Аудио остаётся на компьютере. При ошибке перевода сервер вернёт оригинал.
+
+## История на компьютере
+
+Сервер хранит в history.json до десяти последних непустых результатов со временем записи. Если перевод удался, сохраняется перевод. Параметр skip_translation не отключает историю. Команда диктовки в эту историю ничего не записывает. Локальные программы могут обращаться к серверу без пароля.
+
+## Другие подключения
+
+При первом запуске скачивается модель. Версия для Pop!_OS также проверяет обновления на GitHub после входа в систему и затем раз в сутки. Чтобы отключить фоновую проверку:
+
+```sh
+systemctl --user mask --now giga-dictate-update.timer
+```
+
+## Исходники · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [applet/src/bin/giga-settings.rs](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs) · [README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md)
+
+---
+
+# Giga Dictate: Локальный API
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/api/)
+
+К HTTP-серверу можно обратиться из локальной программы. Базовый адрес для клиента: http://127.0.0.1:8765/v1. Модель: gigaam-v4. Ключ API не нужен. Не открывайте доступ к серверу из сети.
+
+[OpenAPI 3.0.3](https://netsvetoch.github.io/giga-dictate/openapi.json)
+
+## Проверка готовности
+
+GET /health возвращает имя модели и состояние: ready — готов, busy — занят. GET /v1/models выдаёт список из одной локальной модели.
+
+```sh
+curl -sS http://127.0.0.1:8765/health
+curl -sS http://127.0.0.1:8765/v1/models
+```
+
+## Распознавание файла
+
+Положите запись русской речи под именем speech.wav в текущую папку. Отправьте файл в формате multipart/form-data. В этом примере перевод отключён для одного запроса. В ответе JSON одно строковое поле text. Непустой результат попадёт в локальную историю.
+
+```sh
+curl -sS -F file=@speech.wav -F skip_translation=true http://127.0.0.1:8765/v1/audio/transcriptions
+```
+
+## Ответ в виде текста
+
+Короткий путь для POST ведёт к тому же обработчику. Только response_format=text даёт обычный текст. При остальных значениях вернётся JSON. Если убрать skip_translation и включить перевод на сервере, текст уйдёт выбранному провайдеру.
+
+```sh
+curl -sS -F file=@speech.wav -F skip_translation=true -F response_format=text http://127.0.0.1:8765/audio/transcriptions
+```
+
+## Ограничения и ошибки
+
+Сервер обрабатывает записи по очереди. FFmpeg преобразует звук в моно с частотой 16 кГц. Длинную запись сервер делит на фрагменты, выбирая тихий участок между 24-й и 28-й секундами. Код 413 означает, что файл больше 25 МиБ или запись длиннее пяти минут. Код 400 возможен при ошибке разбора формы multipart/form-data (например, если не указан разделитель boundary) или декодирования звука. Код 422 может означать, что в запросе нет файла или неверно задано логическое значение. Подробности — в поле detail ответа JSON.
+
+## Исходники · e1ef228 · 2026-12-28
+
+[server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py)
+
+---
+
+# Giga Dictate: Решение проблем
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/)
+
+Проверяйте команду диктовки и HTTP-сервер по отдельности. Ответ сервера о готовности ничего не говорит о работе микрофона и буфера обмена.
+
+## Сервер не отвечает
+
+Проверьте состояние службы и ход загрузки модели в GigaAM 4. Сервер начинает принимать запросы только после загрузки модели. Если загрузка остановилась, проверьте интернет и свободное место на диске.
+
+```sh
+systemctl --user is-active giga-dictate.service
+curl -sS http://127.0.0.1:8765/health
+```
+
+## Запись не начинается
+
+Проверьте команду для сочетания клавиш и выбранный микрофон в COSMIC. Для записи используется PipeWire. При ошибке диктовки посмотрите на своём компьютере файл $XDG_RUNTIME_DIR/giga-dictate/error.log. Проверьте доступность команд:
+
+```sh
+command -v giga-dictate pw-record wl-copy wtype
+```
+
+## Текст не вставился
+
+Если появилось уведомление о том, что текст в буфере, поставьте курсор в нужное поле и выберите «Вставить». Если программа не разобрала речь, проверьте уровень сигнала микрофона и повторите короткую фразу.
+
+## Вместо перевода пришёл русский текст
+
+Используйте API и проверьте, включён ли автоматический перевод. Уберите skip_translation=true, только если согласны отправить текст провайдеру. Проверьте перевод в настройках. Даже при успешном распознавании сервер вернёт оригинал, если перевести его не удалось.
+
+## Исходники · e1ef228 · 2026-12-28
+
+[dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service)
+
+---
+
+# Giga Dictate: Вопросы и ответы
+
+[ru](https://netsvetoch.github.io/giga-dictate/ru/faq/)
+
+Голосовой ввод на русском в Linux с Giga Dictate: требования к системе, работа без интернета, конфиденциальность и ограничения.
+
+## Можно ли диктовать по-русски в Linux без интернета?
+
+Да. Один раз скачайте модель и диктуйте с помощью сочетания клавиш. Для работы с API без интернета отключите перевод.
+
+## Как настроить голосовой ввод в Linux на Pop!_OS?
+
+В Pop!_OS 26.04 установите пакет .deb для amd64, запустите пользовательскую службу и назначьте команде giga-dictate сочетание клавиш в COSMIC.
+
+## Как установить Giga Dictate в Arch Linux?
+
+Для Arch Linux x86_64 с COSMIC скачайте из релиза пакет .pkg.tar.zst и установите его через pacman -U.
+
+## А на Ubuntu, GNOME или KDE заработает?
+
+В документации описаны две конфигурации с COSMIC: Pop!_OS 26.04 на amd64 и Arch Linux на x86_64. Работа в других окружениях не подтверждена.
+
+## Чем заменить Wispr Flow в Linux?
+
+Если вы диктуете короткие фразы по-русски в COSMIC, попробуйте Giga Dictate. Программа записывает до 28 секунд и вставляет текст в активное поле. Полного совпадения функций ожидать не стоит.
+
+## Чем заменить голосовой ввод Windows при переходе на Linux?
+
+Для диктовки на русском в COSMIC назначьте сочетание клавиш команде giga-dictate. Первое нажатие начнёт запись, второе запустит распознавание и вставку. Сборка для Windows в документации не указана.
+
+## Как запустить GigaAM локально?
+
+Включите службу giga-dictate.service для своего пользователя. Когда /health вернёт ready, отправьте файл через локальный API.
+
+## Какая модель распознаёт речь?
+
+И команда, и сервер загружают GigaAM 4 v4_rnnt и берут текст из результата e2e. В API модель называется gigaam-v4.
+
+## Нужна ли видеокарта NVIDIA?
+
+Нет. В обоих случаях распознавание идёт на центральном процессоре в четыре потока PyTorch.
+
+## Сколько нужно скачать при первом запуске?
+
+Около 486 МБ файлов модели сверх самого пакета. Оставьте на диске несколько свободных гигабайт.
+
+## Нужно ли регистрироваться или получать ключ API?
+
+Для локального распознавания и местного HTTP-сервера регистрация и ключ не нужны. Для перевода провайдер может запросить ключ.
+
+## Можно ли диктовать на английском?
+
+В документации описан ввод на русском. Если выбрать английский для перевода, изменится только язык результата.
+
+## Где найти настройки?
+
+Откройте GigaAM 4 через меню приложений COSMIC. Для управления сервером и просмотра истории добавьте апплет на панель.
+
+## Клавиши нужно держать нажатыми?
+
+Нет. Нажмите один раз для начала записи и ещё раз для остановки. Оставьте курсор в нужном поле.
+
+## Можно ли диктовать без остановки?
+
+Нет. Через 28 секунд запись с микрофона остановится. Дождитесь текста и начните следующую фразу.
+
+## Будет ли текст появляться по мере диктовки?
+
+Команда распознаёт фразу после остановки записи. API тоже возвращает готовый результат целиком.
+
+## Нужно ли держать сервер включённым для диктовки?
+
+Нет. Когда файлы модели уже на диске, команда сама загружает модель для каждой фразы.
+
+## Что будет с буфером обмена?
+
+После успешной диктовки в нём окажется новый текст. Если прежнее содержимое нужно, заранее сохраните его.
+
+## Почему текст попал в другое окно?
+
+Программа отправляет Ctrl+V в активное окно. Не переключайтесь между окнами до конца вставки.
+
+## Как вставить текст вручную?
+
+После уведомления о том, что текст в буфере, выберите в нужном приложении «Вставить».
+
+## Запись с микрофона уходит в облако?
+
+Нет. Программа записывает звук во временный WAV-файл и распознаёт речь на компьютере.
+
+## Как перевести русскую речь на английский?
+
+Настройте провайдера и модель, выберите английский язык, включите автоматический перевод и отправьте запись через API. При диктовке с клавиатуры перевода нет.
+
+## Что получает сервис перевода?
+
+Сервер отправляет на перевод распознанный текст. Удалённый провайдер получит его целиком. Аудио остаётся на компьютере.
+
+## Как отключить перевод для одного файла?
+
+Передайте в форме поле skip_translation=true. Общая настройка сервера не изменится.
+
+## Где хранятся расшифровки?
+
+Сервер хранит до десяти результатов в локальном файле history.json. При диктовке по горячей клавише текст попадает в буфер обмена и не записывается в эту историю.
+
+## Можно ли расшифровать пятиминутную запись?
+
+Да, через API, если файл не больше 25 МиБ. Более длинную запись сначала разделите на части.
+
+## Как отправить WAV-файл на распознавание?
+
+Передайте корректный WAV-файл в поле file формы multipart/form-data. Сервер преобразует звук в моно с частотой 16 кГц через FFmpeg.
+
+## Как подключить клиент с форматом запросов OpenAI?
+
+Если клиент позволяет задать адрес и отправлять аудио через multipart/form-data, укажите http://127.0.0.1:8765/v1 и модель gigaam-v4. Поддержка описана только для перечисленных в документации методов и полей.
+
+## Есть ли таймкоды и разбивка по говорящим?
+
+Нет. Сервер возвращает только текст — в поле JSON или обычной строкой.
+
+## Как узнать, занят ли сервер?
+
+Обратитесь к http://127.0.0.1:8765/health. Пока сервер обрабатывает запись, в поле status будет busy, в остальное время — ready.
+
+## Исходники · e1ef228 · 2026-12-28
+
+[README.md](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md) · [site/src/Page.tsx](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx) · [local_server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py) · [packaging/giga-dictate.service](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service) · [dictate.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py) · [packaging/giga-dictate](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate) · [server.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py) · [transcripts.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py) · [translation.py](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py) · [applet/src/bin/giga-settings.rs](https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs)

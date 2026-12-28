@@ -1,0 +1,23 @@
+# Giga Dictate
+
+> Russian dictation on COSMIC with local CPU recognition. Optional server translation can send text to a provider.
+
+[OpenAPI](https://netsvetoch.github.io/giga-dictate/openapi.json) · [Full text](https://netsvetoch.github.io/giga-dictate/llms-full.txt)
+
+## English
+
+- [Installation](https://netsvetoch.github.io/giga-dictate/installation/index.md): Set up Russian voice typing on COSMIC. Choose the package for your system from GitHub Releases. Run only the matching install command in a folder containing one version.
+- [Dictation](https://netsvetoch.github.io/giga-dictate/dictation/index.md): Use the giga-dictate shortcut to insert a short Russian phrase at the cursor. Try it in an empty document first.
+- [Translation and privacy](https://netsvetoch.github.io/giga-dictate/privacy/index.md): GigaAM 4 recognizes Russian speech locally on the CPU. The shortcut and the local server use temporary audio files. What happens to the text depends on how you dictate.
+- [Local API](https://netsvetoch.github.io/giga-dictate/api/index.md): Use the HTTP server from a local program. Client base URL: http://127.0.0.1:8765/v1. Model: gigaam-v4. No API key is required. Keep the service on loopback.
+- [Troubleshooting](https://netsvetoch.github.io/giga-dictate/troubleshooting/index.md): Test the shortcut and HTTP server separately. A successful health check says nothing about microphone input or clipboard access.
+- [Frequently asked questions](https://netsvetoch.github.io/giga-dictate/faq/index.md): Russian voice typing on Linux with Giga Dictate: supported setups, offline use, privacy and file limits.
+
+## Русский
+
+- [Установка](https://netsvetoch.github.io/giga-dictate/ru/installation/index.md): Как настроить голосовой ввод на русском в COSMIC. Скачайте пакет для своей системы со страницы релизов на GitHub. Оставьте в папке одну версию пакета и выполните в ней команду для своего дистрибутива.
+- [Диктовка](https://netsvetoch.github.io/giga-dictate/ru/dictation/index.md): Команда giga-dictate вставляет короткую фразу на русском туда, где стоит курсор. Для первой пробы откройте пустой документ.
+- [Перевод и конфиденциальность](https://netsvetoch.github.io/giga-dictate/ru/privacy/index.md): GigaAM 4 распознаёт русскую речь на процессоре вашего компьютера. Команда диктовки и локальный сервер используют временные аудиофайлы. Что произойдёт с текстом, зависит от способа ввода.
+- [Локальный API](https://netsvetoch.github.io/giga-dictate/ru/api/index.md): К HTTP-серверу можно обратиться из локальной программы. Базовый адрес для клиента: http://127.0.0.1:8765/v1. Модель: gigaam-v4. Ключ API не нужен. Не открывайте доступ к серверу из сети.
+- [Решение проблем](https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/index.md): Проверяйте команду диктовки и HTTP-сервер по отдельности. Ответ сервера о готовности ничего не говорит о работе микрофона и буфера обмена.
+- [Вопросы и ответы](https://netsvetoch.github.io/giga-dictate/ru/faq/index.md): Голосовой ввод на русском в Linux с Giga Dictate: требования к системе, работа без интернета, конфиденциальность и ограничения.

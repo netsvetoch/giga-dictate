@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictation · Giga Dictate</title>
+<meta name="description" content="Use the giga-dictate shortcut to insert a short Russian phrase at the cursor. Try it in an empty document first.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/dictation/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/dictation/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/dictation/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/dictation/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/dictation/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/dictation/","inLanguage":"en","headline":"Dictation","description":"Use the giga-dictate shortcut to insert a short Russian phrase at the cursor. Try it in an empty document first."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/dictation/index.md">Markdown</a>
+<a href="/giga-dictate/ru/dictation/" lang="ru" hreflang="ru">Русский</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Documentation"><a href="/giga-dictate/installation/">Installation</a>
+<a href="/giga-dictate/dictation/" aria-current="page">Dictation</a>
+<a href="/giga-dictate/privacy/">Translation and privacy</a>
+<a href="/giga-dictate/api/">Local API</a>
+<a href="/giga-dictate/troubleshooting/">Troubleshooting</a>
+<a href="/giga-dictate/faq/">Frequently asked questions</a></nav>
+<article>
+<h1>Dictation</h1>
+<p>Use the giga-dictate shortcut to insert a short Russian phrase at the cursor. Try it in an empty document first.</p>
+
+<h2 id="s1">Start and stop</h2>
+<p>Click in the text field. Press the shortcut once, say “Перенесём встречу на пятницу” and press again. Recording stops automatically after 28 seconds.</p>
+<h2 id="s2">Wait for the paste</h2>
+<p>Keep the field focused. After recording, GigaAM 4 loads on the CPU and recognizes the phrase. The command replaces your clipboard with the result and sends Ctrl+V. Save anything you need from the clipboard beforehand.</p>
+<h2 id="s3">Dictate another sentence</h2>
+<p>Wait for the previous result before starting again. Each run loads its own model. Once the files are available, the shortcut works without the HTTP server. For translation or longer recordings, use the API.</p>
+<aside><p>Sources · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate">packaging/giga-dictate</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a></aside>
+</article>
+</main>
+</body>
+</html>

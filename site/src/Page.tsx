@@ -174,6 +174,8 @@ export function Page({ lang }: { lang: Lang }) {
       <header className="bar">
         <div className="wrap top">
           <span className="brand"><img src={`${BASE}assets/icon.svg`} alt="" width="32" height="32" />Giga Dictate</span>
+          <a href={`${BASE}${lang === "ru" ? "ru/" : ""}installation/`}>{lang === "ru" ? "Инструкции" : "Docs"}</a>
+          <a href={`${BASE}${lang === "ru" ? "ru/" : ""}faq/`}>FAQ</a>
           <a href={BASE + t.switchTo.path} lang={t.switchTo.lang} hrefLang={t.switchTo.lang}>{t.switchTo.label}</a>
           <a href={REPO} title="GitHub">
             <img src={`${BASE}assets/github.svg`} alt="GitHub" width="28" height="28" />

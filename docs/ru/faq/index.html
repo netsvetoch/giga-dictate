@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вопросы и ответы · Giga Dictate</title>
+<meta name="description" content="Голосовой ввод на русском в Linux с Giga Dictate: требования к системе, работа без интернета, конфиденциальность и ограничения.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/ru/faq/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/faq/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/faq/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/ru/faq/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://netsvetoch.github.io/giga-dictate/ru/faq/","inLanguage":"ru","headline":"Вопросы и ответы","description":"Голосовой ввод на русском в Linux с Giga Dictate: требования к системе, работа без интернета, конфиденциальность и ограничения.","mainEntity":[{"@type":"Question","name":"Можно ли диктовать по-русски в Linux без интернета?","acceptedAnswer":{"@type":"Answer","text":"Да. Один раз скачайте модель и диктуйте с помощью сочетания клавиш. Для работы с API без интернета отключите перевод."}},{"@type":"Question","name":"Как настроить голосовой ввод в Linux на Pop!_OS?","acceptedAnswer":{"@type":"Answer","text":"В Pop!_OS 26.04 установите пакет .deb для amd64, запустите пользовательскую службу и назначьте команде giga-dictate сочетание клавиш в COSMIC."}},{"@type":"Question","name":"Как установить Giga Dictate в Arch Linux?","acceptedAnswer":{"@type":"Answer","text":"Для Arch Linux x86_64 с COSMIC скачайте из релиза пакет .pkg.tar.zst и установите его через pacman -U."}},{"@type":"Question","name":"А на Ubuntu, GNOME или KDE заработает?","acceptedAnswer":{"@type":"Answer","text":"В документации описаны две конфигурации с COSMIC: Pop!_OS 26.04 на amd64 и Arch Linux на x86_64. Работа в других окружениях не подтверждена."}},{"@type":"Question","name":"Чем заменить Wispr Flow в Linux?","acceptedAnswer":{"@type":"Answer","text":"Если вы диктуете короткие фразы по-русски в COSMIC, попробуйте Giga Dictate. Программа записывает до 28 секунд и вставляет текст в активное поле. Полного совпадения функций ожидать не стоит."}},{"@type":"Question","name":"Чем заменить голосовой ввод Windows при переходе на Linux?","acceptedAnswer":{"@type":"Answer","text":"Для диктовки на русском в COSMIC назначьте сочетание клавиш команде giga-dictate. Первое нажатие начнёт запись, второе запустит распознавание и вставку. Сборка для Windows в документации не указана."}},{"@type":"Question","name":"Как запустить GigaAM локально?","acceptedAnswer":{"@type":"Answer","text":"Включите службу giga-dictate.service для своего пользователя. Когда /health вернёт ready, отправьте файл через локальный API."}},{"@type":"Question","name":"Какая модель распознаёт речь?","acceptedAnswer":{"@type":"Answer","text":"И команда, и сервер загружают GigaAM 4 v4_rnnt и берут текст из результата e2e. В API модель называется gigaam-v4."}},{"@type":"Question","name":"Нужна ли видеокарта NVIDIA?","acceptedAnswer":{"@type":"Answer","text":"Нет. В обоих случаях распознавание идёт на центральном процессоре в четыре потока PyTorch."}},{"@type":"Question","name":"Сколько нужно скачать при первом запуске?","acceptedAnswer":{"@type":"Answer","text":"Около 486 МБ файлов модели сверх самого пакета. Оставьте на диске несколько свободных гигабайт."}},{"@type":"Question","name":"Нужно ли регистрироваться или получать ключ API?","acceptedAnswer":{"@type":"Answer","text":"Для локального распознавания и местного HTTP-сервера регистрация и ключ не нужны. Для перевода провайдер может запросить ключ."}},{"@type":"Question","name":"Можно ли диктовать на английском?","acceptedAnswer":{"@type":"Answer","text":"В документации описан ввод на русском. Если выбрать английский для перевода, изменится только язык результата."}},{"@type":"Question","name":"Где найти настройки?","acceptedAnswer":{"@type":"Answer","text":"Откройте GigaAM 4 через меню приложений COSMIC. Для управления сервером и просмотра истории добавьте апплет на панель."}},{"@type":"Question","name":"Клавиши нужно держать нажатыми?","acceptedAnswer":{"@type":"Answer","text":"Нет. Нажмите один раз для начала записи и ещё раз для остановки. Оставьте курсор в нужном поле."}},{"@type":"Question","name":"Можно ли диктовать без остановки?","acceptedAnswer":{"@type":"Answer","text":"Нет. Через 28 секунд запись с микрофона остановится. Дождитесь текста и начните следующую фразу."}},{"@type":"Question","name":"Будет ли текст появляться по мере диктовки?","acceptedAnswer":{"@type":"Answer","text":"Команда распознаёт фразу после остановки записи. API тоже возвращает готовый результат целиком."}},{"@type":"Question","name":"Нужно ли держать сервер включённым для диктовки?","acceptedAnswer":{"@type":"Answer","text":"Нет. Когда файлы модели уже на диске, команда сама загружает модель для каждой фразы."}},{"@type":"Question","name":"Что будет с буфером обмена?","acceptedAnswer":{"@type":"Answer","text":"После успешной диктовки в нём окажется новый текст. Если прежнее содержимое нужно, заранее сохраните его."}},{"@type":"Question","name":"Почему текст попал в другое окно?","acceptedAnswer":{"@type":"Answer","text":"Программа отправляет Ctrl+V в активное окно. Не переключайтесь между окнами до конца вставки."}},{"@type":"Question","name":"Как вставить текст вручную?","acceptedAnswer":{"@type":"Answer","text":"После уведомления о том, что текст в буфере, выберите в нужном приложении «Вставить»."}},{"@type":"Question","name":"Запись с микрофона уходит в облако?","acceptedAnswer":{"@type":"Answer","text":"Нет. Программа записывает звук во временный WAV-файл и распознаёт речь на компьютере."}},{"@type":"Question","name":"Как перевести русскую речь на английский?","acceptedAnswer":{"@type":"Answer","text":"Настройте провайдера и модель, выберите английский язык, включите автоматический перевод и отправьте запись через API. При диктовке с клавиатуры перевода нет."}},{"@type":"Question","name":"Что получает сервис перевода?","acceptedAnswer":{"@type":"Answer","text":"Сервер отправляет на перевод распознанный текст. Удалённый провайдер получит его целиком. Аудио остаётся на компьютере."}},{"@type":"Question","name":"Как отключить перевод для одного файла?","acceptedAnswer":{"@type":"Answer","text":"Передайте в форме поле skip_translation=true. Общая настройка сервера не изменится."}},{"@type":"Question","name":"Где хранятся расшифровки?","acceptedAnswer":{"@type":"Answer","text":"Сервер хранит до десяти результатов в локальном файле history.json. При диктовке по горячей клавише текст попадает в буфер обмена и не записывается в эту историю."}},{"@type":"Question","name":"Можно ли расшифровать пятиминутную запись?","acceptedAnswer":{"@type":"Answer","text":"Да, через API, если файл не больше 25 МиБ. Более длинную запись сначала разделите на части."}},{"@type":"Question","name":"Как отправить WAV-файл на распознавание?","acceptedAnswer":{"@type":"Answer","text":"Передайте корректный WAV-файл в поле file формы multipart/form-data. Сервер преобразует звук в моно с частотой 16 кГц через FFmpeg."}},{"@type":"Question","name":"Как подключить клиент с форматом запросов OpenAI?","acceptedAnswer":{"@type":"Answer","text":"Если клиент позволяет задать адрес и отправлять аудио через multipart/form-data, укажите http://127.0.0.1:8765/v1 и модель gigaam-v4. Поддержка описана только для перечисленных в документации методов и полей."}},{"@type":"Question","name":"Есть ли таймкоды и разбивка по говорящим?","acceptedAnswer":{"@type":"Answer","text":"Нет. Сервер возвращает только текст — в поле JSON или обычной строкой."}},{"@type":"Question","name":"Как узнать, занят ли сервер?","acceptedAnswer":{"@type":"Answer","text":"Обратитесь к http://127.0.0.1:8765/health. Пока сервер обрабатывает запись, в поле status будет busy, в остальное время — ready."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/ru/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/ru/faq/index.md">Markdown</a>
+<a href="/giga-dictate/faq/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Документация"><a href="/giga-dictate/ru/installation/">Установка</a>
+<a href="/giga-dictate/ru/dictation/">Диктовка</a>
+<a href="/giga-dictate/ru/privacy/">Перевод и конфиденциальность</a>
+<a href="/giga-dictate/ru/api/">Локальный API</a>
+<a href="/giga-dictate/ru/troubleshooting/">Решение проблем</a>
+<a href="/giga-dictate/ru/faq/" aria-current="page">Вопросы и ответы</a></nav>
+<article>
+<h1>Вопросы и ответы</h1>
+<p>Голосовой ввод на русском в Linux с Giga Dictate: требования к системе, работа без интернета, конфиденциальность и ограничения.</p>
+
+<h2 id="s1">Можно ли диктовать по-русски в Linux без интернета?</h2>
+<p>Да. Один раз скачайте модель и диктуйте с помощью сочетания клавиш. Для работы с API без интернета отключите перевод.</p>
+<h2 id="s2">Как настроить голосовой ввод в Linux на Pop!_OS?</h2>
+<p>В Pop!_OS 26.04 установите пакет .deb для amd64, запустите пользовательскую службу и назначьте команде giga-dictate сочетание клавиш в COSMIC.</p>
+<h2 id="s3">Как установить Giga Dictate в Arch Linux?</h2>
+<p>Для Arch Linux x86_64 с COSMIC скачайте из релиза пакет .pkg.tar.zst и установите его через pacman -U.</p>
+<h2 id="s4">А на Ubuntu, GNOME или KDE заработает?</h2>
+<p>В документации описаны две конфигурации с COSMIC: Pop!_OS 26.04 на amd64 и Arch Linux на x86_64. Работа в других окружениях не подтверждена.</p>
+<h2 id="s5">Чем заменить Wispr Flow в Linux?</h2>
+<p>Если вы диктуете короткие фразы по-русски в COSMIC, попробуйте Giga Dictate. Программа записывает до 28 секунд и вставляет текст в активное поле. Полного совпадения функций ожидать не стоит.</p>
+<h2 id="s6">Чем заменить голосовой ввод Windows при переходе на Linux?</h2>
+<p>Для диктовки на русском в COSMIC назначьте сочетание клавиш команде giga-dictate. Первое нажатие начнёт запись, второе запустит распознавание и вставку. Сборка для Windows в документации не указана.</p>
+<h2 id="s7">Как запустить GigaAM локально?</h2>
+<p>Включите службу giga-dictate.service для своего пользователя. Когда /health вернёт ready, отправьте файл через локальный API.</p>
+<h2 id="s8">Какая модель распознаёт речь?</h2>
+<p>И команда, и сервер загружают GigaAM 4 v4_rnnt и берут текст из результата e2e. В API модель называется gigaam-v4.</p>
+<h2 id="s9">Нужна ли видеокарта NVIDIA?</h2>
+<p>Нет. В обоих случаях распознавание идёт на центральном процессоре в четыре потока PyTorch.</p>
+<h2 id="s10">Сколько нужно скачать при первом запуске?</h2>
+<p>Около 486 МБ файлов модели сверх самого пакета. Оставьте на диске несколько свободных гигабайт.</p>
+<h2 id="s11">Нужно ли регистрироваться или получать ключ API?</h2>
+<p>Для локального распознавания и местного HTTP-сервера регистрация и ключ не нужны. Для перевода провайдер может запросить ключ.</p>
+<h2 id="s12">Можно ли диктовать на английском?</h2>
+<p>В документации описан ввод на русском. Если выбрать английский для перевода, изменится только язык результата.</p>
+<h2 id="s13">Где найти настройки?</h2>
+<p>Откройте GigaAM 4 через меню приложений COSMIC. Для управления сервером и просмотра истории добавьте апплет на панель.</p>
+<h2 id="s14">Клавиши нужно держать нажатыми?</h2>
+<p>Нет. Нажмите один раз для начала записи и ещё раз для остановки. Оставьте курсор в нужном поле.</p>
+<h2 id="s15">Можно ли диктовать без остановки?</h2>
+<p>Нет. Через 28 секунд запись с микрофона остановится. Дождитесь текста и начните следующую фразу.</p>
+<h2 id="s16">Будет ли текст появляться по мере диктовки?</h2>
+<p>Команда распознаёт фразу после остановки записи. API тоже возвращает готовый результат целиком.</p>
+<h2 id="s17">Нужно ли держать сервер включённым для диктовки?</h2>
+<p>Нет. Когда файлы модели уже на диске, команда сама загружает модель для каждой фразы.</p>
+<h2 id="s18">Что будет с буфером обмена?</h2>
+<p>После успешной диктовки в нём окажется новый текст. Если прежнее содержимое нужно, заранее сохраните его.</p>
+<h2 id="s19">Почему текст попал в другое окно?</h2>
+<p>Программа отправляет Ctrl+V в активное окно. Не переключайтесь между окнами до конца вставки.</p>
+<h2 id="s20">Как вставить текст вручную?</h2>
+<p>После уведомления о том, что текст в буфере, выберите в нужном приложении «Вставить».</p>
+<h2 id="s21">Запись с микрофона уходит в облако?</h2>
+<p>Нет. Программа записывает звук во временный WAV-файл и распознаёт речь на компьютере.</p>
+<h2 id="s22">Как перевести русскую речь на английский?</h2>
+<p>Настройте провайдера и модель, выберите английский язык, включите автоматический перевод и отправьте запись через API. При диктовке с клавиатуры перевода нет.</p>
+<h2 id="s23">Что получает сервис перевода?</h2>
+<p>Сервер отправляет на перевод распознанный текст. Удалённый провайдер получит его целиком. Аудио остаётся на компьютере.</p>
+<h2 id="s24">Как отключить перевод для одного файла?</h2>
+<p>Передайте в форме поле skip_translation=true. Общая настройка сервера не изменится.</p>
+<h2 id="s25">Где хранятся расшифровки?</h2>
+<p>Сервер хранит до десяти результатов в локальном файле history.json. При диктовке по горячей клавише текст попадает в буфер обмена и не записывается в эту историю.</p>
+<h2 id="s26">Можно ли расшифровать пятиминутную запись?</h2>
+<p>Да, через API, если файл не больше 25 МиБ. Более длинную запись сначала разделите на части.</p>
+<h2 id="s27">Как отправить WAV-файл на распознавание?</h2>
+<p>Передайте корректный WAV-файл в поле file формы multipart/form-data. Сервер преобразует звук в моно с частотой 16 кГц через FFmpeg.</p>
+<h2 id="s28">Как подключить клиент с форматом запросов OpenAI?</h2>
+<p>Если клиент позволяет задать адрес и отправлять аудио через multipart/form-data, укажите http://127.0.0.1:8765/v1 и модель gigaam-v4. Поддержка описана только для перечисленных в документации методов и полей.</p>
+<h2 id="s29">Есть ли таймкоды и разбивка по говорящим?</h2>
+<p>Нет. Сервер возвращает только текст — в поле JSON или обычной строкой.</p>
+<h2 id="s30">Как узнать, занят ли сервер?</h2>
+<p>Обратитесь к http://127.0.0.1:8765/health. Пока сервер обрабатывает запись, в поле status будет busy, в остальное время — ready.</p>
+<aside><p>Исходники · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md">README.md</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx">site/src/Page.tsx</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate">packaging/giga-dictate</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py">transcripts.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs">applet/src/bin/giga-settings.rs</a></aside>
+</article>
+</main>
+</body>
+</html>

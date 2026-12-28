@@ -2,6 +2,10 @@
 
 [Website](https://netsvetoch.github.io/giga-dictate/) · [Сайт на русском](https://netsvetoch.github.io/giga-dictate/ru/)
 
+[Documentation](https://netsvetoch.github.io/giga-dictate/installation/) · [FAQ](https://netsvetoch.github.io/giga-dictate/faq/) · [Local API](https://netsvetoch.github.io/giga-dictate/api/) · [OpenAPI](https://netsvetoch.github.io/giga-dictate/openapi.json) · [llms.txt](https://netsvetoch.github.io/giga-dictate/llms.txt)
+
+[Инструкции](https://netsvetoch.github.io/giga-dictate/ru/installation/) · [Вопросы и ответы](https://netsvetoch.github.io/giga-dictate/ru/faq/) · [Локальный API](https://netsvetoch.github.io/giga-dictate/ru/api/)
+
 The original Giga Dictate code is available under the [MIT License](LICENSE).
 Third-party libraries, assets and model files retain their own terms.
 

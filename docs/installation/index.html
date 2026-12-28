@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Giga Dictate</title>
+<meta name="description" content="Set up Russian voice typing on COSMIC. Choose the package for your system from GitHub Releases. Run only the matching install command in a folder containing one version.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/installation/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/installation/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/installation/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/installation/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/installation/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/installation/","inLanguage":"en","headline":"Installation","description":"Set up Russian voice typing on COSMIC. Choose the package for your system from GitHub Releases. Run only the matching install command in a folder containing one version."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/installation/index.md">Markdown</a>
+<a href="/giga-dictate/ru/installation/" lang="ru" hreflang="ru">Русский</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Documentation"><a href="/giga-dictate/installation/" aria-current="page">Installation</a>
+<a href="/giga-dictate/dictation/">Dictation</a>
+<a href="/giga-dictate/privacy/">Translation and privacy</a>
+<a href="/giga-dictate/api/">Local API</a>
+<a href="/giga-dictate/troubleshooting/">Troubleshooting</a>
+<a href="/giga-dictate/faq/">Frequently asked questions</a></nav>
+<article>
+<h1>Installation</h1>
+<p>Set up Russian voice typing on COSMIC. Choose the package for your system from GitHub Releases. Run only the matching install command in a folder containing one version.</p>
+<a href="https://github.com/netsvetoch/giga-dictate/releases/latest">GitHub Releases</a>
+<h2 id="s1">Pop!_OS 26.04 (amd64)</h2>
+<p>Choose the .deb file.</p>
+<pre><code>sudo apt install ./giga-dictate_*_amd64.deb</code></pre>
+<h2 id="s2">Arch Linux (x86_64)</h2>
+<p>Choose the binary package ending in .pkg.tar.zst.</p>
+<pre><code>sudo pacman -U ./giga-dictate-bin-*.pkg.tar.zst</code></pre>
+<h2 id="s3">Start the user service</h2>
+<p>On either system, allow several GB of free space. Stay online while the service downloads about 486 MB of model files on first start. Run these commands without sudo.</p>
+<pre><code>systemctl --user daemon-reload
+systemctl --user enable --now giga-dictate.service</code></pre>
+<h2 id="s4">Set up COSMIC</h2>
+<p>Open GigaAM 4 in the launcher for settings. Add the GigaAM 4 panel applet for history and server controls. Create a custom keyboard shortcut for the command below.</p>
+<pre><code>giga-dictate</code></pre>
+<aside><p>Sources · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md">README.md</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx">site/src/Page.tsx</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a></aside>
+</article>
+</main>
+</body>
+</html>

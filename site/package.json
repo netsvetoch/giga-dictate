@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/guides.mjs",
     "components": "sh scripts/components.sh",
     "check": "tsc",
     "preview": "vite preview"

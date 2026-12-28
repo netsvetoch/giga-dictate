@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевод и конфиденциальность · Giga Dictate</title>
+<meta name="description" content="GigaAM 4 распознаёт русскую речь на процессоре вашего компьютера. Команда диктовки и локальный сервер используют временные аудиофайлы. Что произойдёт с текстом, зависит от способа ввода.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/ru/privacy/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/privacy/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/privacy/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/ru/privacy/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/ru/privacy/","inLanguage":"ru","headline":"Перевод и конфиденциальность","description":"GigaAM 4 распознаёт русскую речь на процессоре вашего компьютера. Команда диктовки и локальный сервер используют временные аудиофайлы. Что произойдёт с текстом, зависит от способа ввода."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/ru/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/ru/privacy/index.md">Markdown</a>
+<a href="/giga-dictate/privacy/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Документация"><a href="/giga-dictate/ru/installation/">Установка</a>
+<a href="/giga-dictate/ru/dictation/">Диктовка</a>
+<a href="/giga-dictate/ru/privacy/" aria-current="page">Перевод и конфиденциальность</a>
+<a href="/giga-dictate/ru/api/">Локальный API</a>
+<a href="/giga-dictate/ru/troubleshooting/">Решение проблем</a>
+<a href="/giga-dictate/ru/faq/">Вопросы и ответы</a></nav>
+<article>
+<h1>Перевод и конфиденциальность</h1>
+<p>GigaAM 4 распознаёт русскую речь на процессоре вашего компьютера. Команда диктовки и локальный сервер используют временные аудиофайлы. Что произойдёт с текстом, зависит от способа ввода.</p>
+
+<h2 id="s1">Как оставить текст на компьютере</h2>
+<p>При диктовке с клавиатуры русский текст попадает в буфер обмена и в активное приложение. Проверьте, куда вы его вставляете. Для запросов к серверу оставьте автоматический перевод выключенным, как при первой установке, или передавайте skip_translation=true с каждым файлом.</p>
+<h2 id="s2">Как переводить ответы API</h2>
+<p>В настройках перевода GigaAM 4 подключите провайдера, выберите модель и язык перевода. Проверьте результат и включите автоматический перевод для новых запросов. Сервер отправляет провайдеру распознанный текст. Если провайдер удалённый, текст уходит по сети. Аудио остаётся на компьютере. При ошибке перевода сервер вернёт оригинал.</p>
+<h2 id="s3">История на компьютере</h2>
+<p>Сервер хранит в history.json до десяти последних непустых результатов со временем записи. Если перевод удался, сохраняется перевод. Параметр skip_translation не отключает историю. Команда диктовки в эту историю ничего не записывает. Локальные программы могут обращаться к серверу без пароля.</p>
+<h2 id="s4">Другие подключения</h2>
+<p>При первом запуске скачивается модель. Версия для Pop!_OS также проверяет обновления на GitHub после входа в систему и затем раз в сутки. Чтобы отключить фоновую проверку:</p>
+<pre><code>systemctl --user mask --now giga-dictate-update.timer</code></pre>
+<aside><p>Исходники · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py">transcripts.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs">applet/src/bin/giga-settings.rs</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md">README.md</a></aside>
+</article>
+</main>
+</body>
+</html>

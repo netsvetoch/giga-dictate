@@ -61,7 +61,7 @@ const en = {
       ["Audio: never", "Recording and recognition both happen locally."],
       [
         "Text: only if you turn on translation",
-        "The server then sends each transcript to the provider you chose. Pick from more than 300 presets, or use a model running on your own machine.",
+        "The server sends recognized text to your provider unless the request sets skip_translation=true. Pick from more than 300 presets, or use a model running on your own machine.",
       ],
       [
         "Downloads and updates",
@@ -161,7 +161,7 @@ const ru: typeof en = {
       ["Звук: никогда", "Запись и распознавание идут локально."],
       [
         "Текст: только если включить перевод",
-        "Тогда сервер отправляет каждую расшифровку выбранному провайдеру. В списке больше 300 готовых вариантов, а ещё можно подключить модель на своём компьютере.",
+        "Сервер отправляет текст выбранному провайдеру, если в запросе не указано skip_translation=true. В списке больше 300 готовых вариантов, а ещё можно подключить модель на своём компьютере.",
       ],
       [
         "Загрузки и обновления",

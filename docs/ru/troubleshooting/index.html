@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Решение проблем · Giga Dictate</title>
+<meta name="description" content="Проверяйте команду диктовки и HTTP-сервер по отдельности. Ответ сервера о готовности ничего не говорит о работе микрофона и буфера обмена.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/troubleshooting/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/","inLanguage":"ru","headline":"Решение проблем","description":"Проверяйте команду диктовки и HTTP-сервер по отдельности. Ответ сервера о готовности ничего не говорит о работе микрофона и буфера обмена."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/ru/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/ru/troubleshooting/index.md">Markdown</a>
+<a href="/giga-dictate/troubleshooting/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Документация"><a href="/giga-dictate/ru/installation/">Установка</a>
+<a href="/giga-dictate/ru/dictation/">Диктовка</a>
+<a href="/giga-dictate/ru/privacy/">Перевод и конфиденциальность</a>
+<a href="/giga-dictate/ru/api/">Локальный API</a>
+<a href="/giga-dictate/ru/troubleshooting/" aria-current="page">Решение проблем</a>
+<a href="/giga-dictate/ru/faq/">Вопросы и ответы</a></nav>
+<article>
+<h1>Решение проблем</h1>
+<p>Проверяйте команду диктовки и HTTP-сервер по отдельности. Ответ сервера о готовности ничего не говорит о работе микрофона и буфера обмена.</p>
+
+<h2 id="s1">Сервер не отвечает</h2>
+<p>Проверьте состояние службы и ход загрузки модели в GigaAM 4. Сервер начинает принимать запросы только после загрузки модели. Если загрузка остановилась, проверьте интернет и свободное место на диске.</p>
+<pre><code>systemctl --user is-active giga-dictate.service
+curl -sS http://127.0.0.1:8765/health</code></pre>
+<h2 id="s2">Запись не начинается</h2>
+<p>Проверьте команду для сочетания клавиш и выбранный микрофон в COSMIC. Для записи используется PipeWire. При ошибке диктовки посмотрите на своём компьютере файл $XDG_RUNTIME_DIR/giga-dictate/error.log. Проверьте доступность команд:</p>
+<pre><code>command -v giga-dictate pw-record wl-copy wtype</code></pre>
+<h2 id="s3">Текст не вставился</h2>
+<p>Если появилось уведомление о том, что текст в буфере, поставьте курсор в нужное поле и выберите «Вставить». Если программа не разобрала речь, проверьте уровень сигнала микрофона и повторите короткую фразу.</p>
+<h2 id="s4">Вместо перевода пришёл русский текст</h2>
+<p>Используйте API и проверьте, включён ли автоматический перевод. Уберите skip_translation=true, только если согласны отправить текст провайдеру. Проверьте перевод в настройках. Даже при успешном распознавании сервер вернёт оригинал, если перевести его не удалось.</p>
+<aside><p>Исходники · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a></aside>
+</article>
+</main>
+</body>
+</html>

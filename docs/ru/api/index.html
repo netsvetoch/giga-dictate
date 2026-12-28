@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Локальный API · Giga Dictate</title>
+<meta name="description" content="К HTTP-серверу можно обратиться из локальной программы. Базовый адрес для клиента: http://127.0.0.1:8765/v1. Модель: gigaam-v4. Ключ API не нужен. Не открывайте доступ к серверу из сети.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/ru/api/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/api/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/api/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/api/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/ru/api/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://netsvetoch.github.io/giga-dictate/ru/api/","inLanguage":"ru","headline":"Локальный API","description":"К HTTP-серверу можно обратиться из локальной программы. Базовый адрес для клиента: http://127.0.0.1:8765/v1. Модель: gigaam-v4. Ключ API не нужен. Не открывайте доступ к серверу из сети."}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/ru/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/ru/api/index.md">Markdown</a>
+<a href="/giga-dictate/api/" lang="en" hreflang="en">English</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Документация"><a href="/giga-dictate/ru/installation/">Установка</a>
+<a href="/giga-dictate/ru/dictation/">Диктовка</a>
+<a href="/giga-dictate/ru/privacy/">Перевод и конфиденциальность</a>
+<a href="/giga-dictate/ru/api/" aria-current="page">Локальный API</a>
+<a href="/giga-dictate/ru/troubleshooting/">Решение проблем</a>
+<a href="/giga-dictate/ru/faq/">Вопросы и ответы</a></nav>
+<article>
+<h1>Локальный API</h1>
+<p>К HTTP-серверу можно обратиться из локальной программы. Базовый адрес для клиента: http://127.0.0.1:8765/v1. Модель: gigaam-v4. Ключ API не нужен. Не открывайте доступ к серверу из сети.</p>
+<a href="https://netsvetoch.github.io/giga-dictate/openapi.json">OpenAPI 3.0.3</a>
+<h2 id="s1">Проверка готовности</h2>
+<p>GET /health возвращает имя модели и состояние: ready — готов, busy — занят. GET /v1/models выдаёт список из одной локальной модели.</p>
+<pre><code>curl -sS http://127.0.0.1:8765/health
+curl -sS http://127.0.0.1:8765/v1/models</code></pre>
+<h2 id="s2">Распознавание файла</h2>
+<p>Положите запись русской речи под именем speech.wav в текущую папку. Отправьте файл в формате multipart/form-data. В этом примере перевод отключён для одного запроса. В ответе JSON одно строковое поле text. Непустой результат попадёт в локальную историю.</p>
+<pre><code>curl -sS -F file=@speech.wav -F skip_translation=true http://127.0.0.1:8765/v1/audio/transcriptions</code></pre>
+<h2 id="s3">Ответ в виде текста</h2>
+<p>Короткий путь для POST ведёт к тому же обработчику. Только response_format=text даёт обычный текст. При остальных значениях вернётся JSON. Если убрать skip_translation и включить перевод на сервере, текст уйдёт выбранному провайдеру.</p>
+<pre><code>curl -sS -F file=@speech.wav -F skip_translation=true -F response_format=text http://127.0.0.1:8765/audio/transcriptions</code></pre>
+<h2 id="s4">Ограничения и ошибки</h2>
+<p>Сервер обрабатывает записи по очереди. FFmpeg преобразует звук в моно с частотой 16 кГц. Длинную запись сервер делит на фрагменты, выбирая тихий участок между 24-й и 28-й секундами. Код 413 означает, что файл больше 25 МиБ или запись длиннее пяти минут. Код 400 возможен при ошибке разбора формы multipart/form-data (например, если не указан разделитель boundary) или декодирования звука. Код 422 может означать, что в запросе нет файла или неверно задано логическое значение. Подробности — в поле detail ответа JSON.</p>
+<aside><p>Исходники · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py">transcripts.py</a></aside>
+</article>
+</main>
+</body>
+</html>

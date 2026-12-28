@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently asked questions · Giga Dictate</title>
+<meta name="description" content="Russian voice typing on Linux with Giga Dictate: supported setups, offline use, privacy and file limits.">
+<link rel="canonical" href="https://netsvetoch.github.io/giga-dictate/faq/">
+<link rel="alternate" hreflang="en" href="https://netsvetoch.github.io/giga-dictate/faq/">
+<link rel="alternate" hreflang="ru" href="https://netsvetoch.github.io/giga-dictate/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://netsvetoch.github.io/giga-dictate/faq/">
+<link rel="alternate" type="text/markdown" href="https://netsvetoch.github.io/giga-dictate/faq/index.md">
+<link rel="icon" href="/giga-dictate/assets/icon.svg">
+<link rel="stylesheet" href="/giga-dictate/app/main-D7fNn3eO.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://netsvetoch.github.io/giga-dictate/faq/","inLanguage":"en","headline":"Frequently asked questions","description":"Russian voice typing on Linux with Giga Dictate: supported setups, offline use, privacy and file limits.","mainEntity":[{"@type":"Question","name":"Can I dictate in Russian offline on Linux?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the model once, then use the shortcut. For offline API use, leave translation disabled."}},{"@type":"Question","name":"How do I set up voice typing on Pop!_OS?","acceptedAnswer":{"@type":"Answer","text":"Install the amd64 .deb on Pop!_OS 26.04, start the user service and bind giga-dictate to a custom shortcut in COSMIC."}},{"@type":"Question","name":"Is there an Arch Linux package?","acceptedAnswer":{"@type":"Answer","text":"Yes. For Arch x86_64 with COSMIC, download the .pkg.tar.zst release and install it with pacman -U."}},{"@type":"Question","name":"Does it work on Ubuntu, GNOME or KDE?","acceptedAnswer":{"@type":"Answer","text":"The documented setups are COSMIC on Pop!_OS 26.04 amd64 and Arch Linux x86_64. Other setups are unconfirmed."}},{"@type":"Question","name":"Is this a Linux alternative to Wispr Flow?","acceptedAnswer":{"@type":"Answer","text":"Consider Giga Dictate for short Russian phrases pasted at the cursor on COSMIC. It records up to 28 seconds per phrase. No feature parity is assumed."}},{"@type":"Question","name":"What can I use instead of Windows voice typing on Linux?","acceptedAnswer":{"@type":"Answer","text":"For Russian on COSMIC, assign a shortcut to giga-dictate. Press once to start and again to paste after recognition. There is no documented Windows build."}},{"@type":"Question","name":"How do I run GigaAM locally?","acceptedAnswer":{"@type":"Answer","text":"Enable giga-dictate.service for your user. Once /health reports ready, send a file to the loopback API."}},{"@type":"Question","name":"Which speech model does it use?","acceptedAnswer":{"@type":"Answer","text":"Both paths load GigaAM 4 v4_rnnt and use its e2e text. The API calls it gigaam-v4."}},{"@type":"Question","name":"Do I need an NVIDIA GPU?","acceptedAnswer":{"@type":"Answer","text":"No. Both recognition paths use the CPU with four PyTorch threads."}},{"@type":"Question","name":"How much does first launch download?","acceptedAnswer":{"@type":"Answer","text":"About 486 MB of model files in addition to the package. Allow several GB of free disk space."}},{"@type":"Question","name":"Do I need an account or API key?","acceptedAnswer":{"@type":"Answer","text":"Local recognition and the local API require neither. A translation provider may need credentials."}},{"@type":"Question","name":"Can I dictate in English?","acceptedAnswer":{"@type":"Answer","text":"The documented input is Russian. Selecting English for translation changes the output language only."}},{"@type":"Question","name":"Where are the settings?","acceptedAnswer":{"@type":"Answer","text":"Open GigaAM 4 from the COSMIC launcher. For server controls and history, add its panel applet."}},{"@type":"Question","name":"Do I hold the shortcut down?","acceptedAnswer":{"@type":"Answer","text":"No. Press once to record and again to finish. Keep the cursor in the destination field."}},{"@type":"Question","name":"Can I dictate continuously?","acceptedAnswer":{"@type":"Answer","text":"No. The microphone command stops at 28 seconds. Wait for the result and start a new phrase."}},{"@type":"Question","name":"Will I see words as I speak?","acceptedAnswer":{"@type":"Answer","text":"The shortcut recognizes the recording after you stop. The API also returns a completed result."}},{"@type":"Question","name":"Does the shortcut need the server running?","acceptedAnswer":{"@type":"Answer","text":"No. With model files installed, the command loads its own copy for each phrase."}},{"@type":"Question","name":"What happens to my clipboard?","acceptedAnswer":{"@type":"Answer","text":"Successful dictation replaces its contents. Save the previous contents first if needed."}},{"@type":"Question","name":"Why did the text go to another window?","acceptedAnswer":{"@type":"Answer","text":"The command sends Ctrl+V to the focused application. Keep the intended window active until pasting finishes."}},{"@type":"Question","name":"Can I paste manually?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the clipboard notification, use the target application's Paste command."}},{"@type":"Question","name":"Does my microphone audio go to the cloud?","acceptedAnswer":{"@type":"Answer","text":"No. The shortcut records and recognizes locally using a temporary WAV file."}},{"@type":"Question","name":"How can I translate Russian speech into English?","acceptedAnswer":{"@type":"Answer","text":"Configure a translation provider and model, choose English, enable automatic translation and submit a recording via the API. The shortcut does not translate."}},{"@type":"Question","name":"What does the translation provider receive?","acceptedAnswer":{"@type":"Answer","text":"The server sends recognized text for translation. A remote provider can therefore read the transcript. Audio stays local."}},{"@type":"Question","name":"Can I skip translation for one request?","acceptedAnswer":{"@type":"Answer","text":"Send the multipart field skip_translation=true. This leaves the server setting unchanged."}},{"@type":"Question","name":"Where are transcripts saved?","acceptedAnswer":{"@type":"Answer","text":"The server keeps up to ten results in a local history.json file. The shortcut uses the clipboard and bypasses that history."}},{"@type":"Question","name":"Can I transcribe a five-minute recording?","acceptedAnswer":{"@type":"Answer","text":"Yes, through the API if the file is at most 25 MiB. Split longer recordings before uploading them."}},{"@type":"Question","name":"Does the API accept WAV files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send a decodable WAV as the multipart file field. The server uses FFmpeg to convert audio to 16 kHz mono."}},{"@type":"Question","name":"Can I use an OpenAI-style transcription client?","acceptedAnswer":{"@type":"Answer","text":"If it supports a custom base URL and multipart transcription, try http://127.0.0.1:8765/v1 and gigaam-v4. Only the listed routes and fields are documented."}},{"@type":"Question","name":"Can I get timestamps or speaker labels?","acceptedAnswer":{"@type":"Answer","text":"No. The response contains just the text, either in JSON or as plain text."}},{"@type":"Question","name":"How do I know if the server is busy?","acceptedAnswer":{"@type":"Answer","text":"Request http://127.0.0.1:8765/health. The status field reads busy while a transcription holds the lock and ready otherwise."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/giga-dictate/"><img src="/giga-dictate/assets/icon.svg" width="32" height="32" alt="">Giga Dictate</a>
+<a href="https://netsvetoch.github.io/giga-dictate/faq/index.md">Markdown</a>
+<a href="/giga-dictate/ru/faq/" lang="ru" hreflang="ru">Русский</a>
+</div></header>
+<main class="wrap guide">
+<nav aria-label="Documentation"><a href="/giga-dictate/installation/">Installation</a>
+<a href="/giga-dictate/dictation/">Dictation</a>
+<a href="/giga-dictate/privacy/">Translation and privacy</a>
+<a href="/giga-dictate/api/">Local API</a>
+<a href="/giga-dictate/troubleshooting/">Troubleshooting</a>
+<a href="/giga-dictate/faq/" aria-current="page">Frequently asked questions</a></nav>
+<article>
+<h1>Frequently asked questions</h1>
+<p>Russian voice typing on Linux with Giga Dictate: supported setups, offline use, privacy and file limits.</p>
+
+<h2 id="s1">Can I dictate in Russian offline on Linux?</h2>
+<p>Yes. Download the model once, then use the shortcut. For offline API use, leave translation disabled.</p>
+<h2 id="s2">How do I set up voice typing on Pop!_OS?</h2>
+<p>Install the amd64 .deb on Pop!_OS 26.04, start the user service and bind giga-dictate to a custom shortcut in COSMIC.</p>
+<h2 id="s3">Is there an Arch Linux package?</h2>
+<p>Yes. For Arch x86_64 with COSMIC, download the .pkg.tar.zst release and install it with pacman -U.</p>
+<h2 id="s4">Does it work on Ubuntu, GNOME or KDE?</h2>
+<p>The documented setups are COSMIC on Pop!_OS 26.04 amd64 and Arch Linux x86_64. Other setups are unconfirmed.</p>
+<h2 id="s5">Is this a Linux alternative to Wispr Flow?</h2>
+<p>Consider Giga Dictate for short Russian phrases pasted at the cursor on COSMIC. It records up to 28 seconds per phrase. No feature parity is assumed.</p>
+<h2 id="s6">What can I use instead of Windows voice typing on Linux?</h2>
+<p>For Russian on COSMIC, assign a shortcut to giga-dictate. Press once to start and again to paste after recognition. There is no documented Windows build.</p>
+<h2 id="s7">How do I run GigaAM locally?</h2>
+<p>Enable giga-dictate.service for your user. Once /health reports ready, send a file to the loopback API.</p>
+<h2 id="s8">Which speech model does it use?</h2>
+<p>Both paths load GigaAM 4 v4_rnnt and use its e2e text. The API calls it gigaam-v4.</p>
+<h2 id="s9">Do I need an NVIDIA GPU?</h2>
+<p>No. Both recognition paths use the CPU with four PyTorch threads.</p>
+<h2 id="s10">How much does first launch download?</h2>
+<p>About 486 MB of model files in addition to the package. Allow several GB of free disk space.</p>
+<h2 id="s11">Do I need an account or API key?</h2>
+<p>Local recognition and the local API require neither. A translation provider may need credentials.</p>
+<h2 id="s12">Can I dictate in English?</h2>
+<p>The documented input is Russian. Selecting English for translation changes the output language only.</p>
+<h2 id="s13">Where are the settings?</h2>
+<p>Open GigaAM 4 from the COSMIC launcher. For server controls and history, add its panel applet.</p>
+<h2 id="s14">Do I hold the shortcut down?</h2>
+<p>No. Press once to record and again to finish. Keep the cursor in the destination field.</p>
+<h2 id="s15">Can I dictate continuously?</h2>
+<p>No. The microphone command stops at 28 seconds. Wait for the result and start a new phrase.</p>
+<h2 id="s16">Will I see words as I speak?</h2>
+<p>The shortcut recognizes the recording after you stop. The API also returns a completed result.</p>
+<h2 id="s17">Does the shortcut need the server running?</h2>
+<p>No. With model files installed, the command loads its own copy for each phrase.</p>
+<h2 id="s18">What happens to my clipboard?</h2>
+<p>Successful dictation replaces its contents. Save the previous contents first if needed.</p>
+<h2 id="s19">Why did the text go to another window?</h2>
+<p>The command sends Ctrl+V to the focused application. Keep the intended window active until pasting finishes.</p>
+<h2 id="s20">Can I paste manually?</h2>
+<p>Yes. After the clipboard notification, use the target application's Paste command.</p>
+<h2 id="s21">Does my microphone audio go to the cloud?</h2>
+<p>No. The shortcut records and recognizes locally using a temporary WAV file.</p>
+<h2 id="s22">How can I translate Russian speech into English?</h2>
+<p>Configure a translation provider and model, choose English, enable automatic translation and submit a recording via the API. The shortcut does not translate.</p>
+<h2 id="s23">What does the translation provider receive?</h2>
+<p>The server sends recognized text for translation. A remote provider can therefore read the transcript. Audio stays local.</p>
+<h2 id="s24">Can I skip translation for one request?</h2>
+<p>Send the multipart field skip_translation=true. This leaves the server setting unchanged.</p>
+<h2 id="s25">Where are transcripts saved?</h2>
+<p>The server keeps up to ten results in a local history.json file. The shortcut uses the clipboard and bypasses that history.</p>
+<h2 id="s26">Can I transcribe a five-minute recording?</h2>
+<p>Yes, through the API if the file is at most 25 MiB. Split longer recordings before uploading them.</p>
+<h2 id="s27">Does the API accept WAV files?</h2>
+<p>Yes. Send a decodable WAV as the multipart file field. The server uses FFmpeg to convert audio to 16 kHz mono.</p>
+<h2 id="s28">Can I use an OpenAI-style transcription client?</h2>
+<p>If it supports a custom base URL and multipart transcription, try http://127.0.0.1:8765/v1 and gigaam-v4. Only the listed routes and fields are documented.</p>
+<h2 id="s29">Can I get timestamps or speaker labels?</h2>
+<p>No. The response contains just the text, either in JSON or as plain text.</p>
+<h2 id="s30">How do I know if the server is busy?</h2>
+<p>Request http://127.0.0.1:8765/health. The status field reads busy while a transcription holds the lock and ready otherwise.</p>
+<aside><p>Sources · e1ef228 · 2026-12-28</p><a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/README.md">README.md</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/site/src/Page.tsx">site/src/Page.tsx</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/local_server.py">local_server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate.service">packaging/giga-dictate.service</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/dictate.py">dictate.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/packaging/giga-dictate">packaging/giga-dictate</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/server.py">server.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/transcripts.py">transcripts.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/translation.py">translation.py</a> · <a href="https://github.com/netsvetoch/giga-dictate/blob/e1ef228ac3a578640208364793f356f11321a17a/applet/src/bin/giga-settings.rs">applet/src/bin/giga-settings.rs</a></aside>
+</article>
+</main>
+</body>
+</html>
