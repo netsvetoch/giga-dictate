@@ -27,7 +27,11 @@ def models():
 
 @api.post("/audio/transcriptions")
 @api.post("/v1/audio/transcriptions")
-def transcribe(file: bytes = File(), response_format: str = Form("json")):
+def transcribe(
+    file: bytes = File(),
+    response_format: str = Form("json"),
+    skip_translation: bool = Form(False),
+):
     if len(file) > 25 * 1024**2:
         raise HTTPException(413, "Maximum 25 MiB")
     with lock, tempfile.TemporaryDirectory(dir=os.environ["XDG_RUNTIME_DIR"]) as tmp:
@@ -83,7 +87,8 @@ def transcribe(file: bytes = File(), response_format: str = Form("json")):
             parts.append(model.transcribe(path)["e2e"].text.strip())
         text = " ".join(parts).strip()
         if text:
-            text = translation.apply(text)
+            if not skip_translation:
+                text = translation.apply(text)
             transcripts.append((time.strftime("%H:%M"), text))
         return PlainTextResponse(text) if response_format == "text" else {"text": text}
 
