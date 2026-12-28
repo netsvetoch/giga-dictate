@@ -10,6 +10,7 @@ import local_server
 
 socket = pathlib.Path(os.environ["XDG_RUNTIME_DIR"]) / "giga-panel.sock"
 
+
 async def client(reader, writer):
     try:
         cmd = await asyncio.wait_for(reader.readline(), 1)
@@ -19,16 +20,19 @@ async def client(reader, writer):
         if server.http.started:
             status = "Transcribing…" if server.lock.locked() else "Server ready · 8765"
         try:
-            c=translation.load()
-            label=c["language"] if c["enabled"] else "Off"
+            c = translation.load()
+            label = c["language"] if c["enabled"] else "Off"
             if c["enabled"] and translation.status:
-                label=translation.status
+                label = translation.status
         except Exception:
-            label="Invalid settings"
-        writer.write(json.dumps([status, transcripts.read(), label], ensure_ascii=False).encode())
+            label = "Invalid settings"
+        writer.write(
+            json.dumps([status, transcripts.read(), label], ensure_ascii=False).encode()
+        )
         await writer.drain()
     finally:
         writer.close()
+
 
 async def main():
     os.umask(0o077)
@@ -46,6 +50,7 @@ async def main():
         while worker.is_alive():
             await asyncio.sleep(1)
         raise RuntimeError("GigaAM server stopped")
+
 
 if __name__ == "__main__":
     asyncio.run(main())

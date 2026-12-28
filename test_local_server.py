@@ -13,16 +13,22 @@ class SetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             files = {"model": (4, hashlib.sha256(b"good").hexdigest())}
-            with patch.multiple(server, CACHE=root, FILES=files, ERROR=root/"error"), \
-                    patch.object(server.urllib.request, "urlopen") as fetch:
-                fetch.side_effect = [io.BytesIO(b"bad"), io.BytesIO(b"good"), io.BytesIO(b"good")]
+            with (
+                patch.multiple(server, CACHE=root, FILES=files, ERROR=root / "error"),
+                patch.object(server.urllib.request, "urlopen") as fetch,
+            ):
+                fetch.side_effect = [
+                    io.BytesIO(b"bad"),
+                    io.BytesIO(b"good"),
+                    io.BytesIO(b"good"),
+                ]
                 with self.assertRaises(ValueError):
                     server.setup()
-                self.assertFalse((root/"model").exists())
-                self.assertFalse((root/"model.part").exists())
+                self.assertFalse((root / "model").exists())
+                self.assertFalse((root / "model.part").exists())
                 server.setup()
                 server.setup()
                 self.assertEqual(fetch.call_count, 2)
-                (root/"model").write_bytes(b"oops")
+                (root / "model").write_bytes(b"oops")
                 server.setup()
-                self.assertEqual((root/"model").read_bytes(), b"good")
+                self.assertEqual((root / "model").read_bytes(), b"good")

@@ -38,7 +38,9 @@ def fetch(config):
             if not isinstance(name, str) or not name.isprintable() or len(name) > 512:
                 continue
             if api == "gemini":
-                if "generateContent" not in item.get("supportedGenerationMethods", ["generateContent"]):
+                if "generateContent" not in item.get(
+                    "supportedGenerationMethods", ["generateContent"]
+                ):
                     continue
                 name = name.removeprefix("models/")
             if name.strip():
@@ -48,7 +50,10 @@ def fetch(config):
         elif api == "cohere":
             param, cursor = "page_token", data.get("next_page_token")
         else:
-            param, cursor = "after_id", data.get("last_id") if data.get("has_more") else None
+            param, cursor = (
+                "after_id",
+                data.get("last_id") if data.get("has_more") else None,
+            )
         if not cursor:
             break
         if cursor in seen:

@@ -13,27 +13,35 @@ class AccountTests(TestCase):
     @mock.patch.object(poe, "poe_client", return_value="")
     @mock.patch.object(poe, "browser")
     def test_unregistered(self, browser, client):
-        result = poe.handle("poe-login", {"url":"https://api.poe.com/v1", "protocol":"chat"})
+        result = poe.handle(
+            "poe-login", {"url": "https://api.poe.com/v1", "protocol": "chat"}
+        )
         self.assertIn("not registered", result["status"])
         browser.assert_not_called()
 
     @mock.patch.object(poe, "router_exchange", return_value="dummy")
     def test_router_loopback(self, exchange):
         params = {}
+
         def launch(url):
             params.update(parse_qs(urlsplit(url).query))
+
             def callback():
                 with urlopen(params["callback_url"][0] + "?code=router", timeout=3):
                     pass
+
             Thread(target=callback).start()
 
-        config = {"url":"https://openrouter.ai/api/v1", "protocol":"chat"}
+        config = {"url": "https://openrouter.ai/api/v1", "protocol": "chat"}
         with mock.patch.object(poe, "browser", launch):
             self.assertEqual(poe.handle("openrouter-login", config)["key"], "dummy")
         code, verifier = exchange.call_args.args
         self.assertEqual(code, "router")
         digest = hashlib.sha256(verifier.encode()).digest()
-        self.assertEqual(params["code_challenge"][0], base64.urlsafe_b64encode(digest).decode().rstrip("="))
+        self.assertEqual(
+            params["code_challenge"][0],
+            base64.urlsafe_b64encode(digest).decode().rstrip("="),
+        )
 
     @mock.patch.object(poe, "api", return_value={"api_key": "dummy"})
     def test_loopback_and_pkce(self, api):
@@ -43,8 +51,9 @@ class AccountTests(TestCase):
         def callback():
             for state in ("wrong", params["state"]):
                 try:
-                    with urlopen(params["redirect_uri"] + "?code=test&state=" + state,
-                                 timeout=3) as response:
+                    with urlopen(
+                        params["redirect_uri"] + "?code=test&state=" + state, timeout=3
+                    ) as response:
                         responses.append(response.status)
                 except HTTPError as exc:
                     responses.append(exc.code)
@@ -61,13 +70,18 @@ class AccountTests(TestCase):
         self.assertEqual(responses, [400, 200])
         form = api.call_args.kwargs["form"]
         digest = hashlib.sha256(form["code_verifier"].encode()).digest()
-        self.assertEqual(params["code_challenge"], base64.urlsafe_b64encode(digest).decode().rstrip("="))
+        self.assertEqual(
+            params["code_challenge"],
+            base64.urlsafe_b64encode(digest).decode().rstrip("="),
+        )
         self.assertEqual(form["redirect_uri"], params["redirect_uri"])
 
     @mock.patch.object(poe, "api")
     def test_usage(self, api):
-        api.side_effect = [{"current_point_balance": 1234},
-                           {"data": [{"cost_points": 10}, {"cost_points": 3}]}]
+        api.side_effect = [
+            {"current_point_balance": 1234},
+            {"data": [{"cost_points": 10}, {"cost_points": 3}]},
+        ]
         status = poe.usage("dummy")["status"]
         self.assertIn("1,234 points available", status)
         self.assertIn("13 points used", status)

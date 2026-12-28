@@ -1,4 +1,5 @@
 """Embed original models.dev logos in the settings app."""
+
 import ast
 import json
 from pathlib import Path
