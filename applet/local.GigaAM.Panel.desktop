@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GigaAM 4
+Comment=Local speech recognition
+Exec=giga-panel
+Icon=audio-input-microphone-symbolic
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=End
+X-OverflowPriority=10

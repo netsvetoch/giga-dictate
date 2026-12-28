@@ -1,0 +1,14 @@
+/usr/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+target/
+.env
+.env.*
+/poe-client-id
+/panel-before-giga.ron
+*.log
+*.sock

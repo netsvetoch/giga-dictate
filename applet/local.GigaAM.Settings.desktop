@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=GigaAM 4
+GenericName=Speech Recognition and Translation
+Comment=Configure automatic translation for local voice dictation
+Exec=giga-settings
+Icon=local.GigaAM.Settings
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=GigaAM;Voice;Speech;Transcription;Dictation;Translation;Перевод;Диктовка;
+StartupWMClass=local.GigaAM.Settings
