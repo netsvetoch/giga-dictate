@@ -1,0 +1,25 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/**/index.html
+      - docs/sitemap.xml
+      - docs/indexnow.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages and submit sitemap URLs
+        run: python3 site/scripts/indexnow.py
